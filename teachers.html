@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Guide | AT Tool Finder</title>
+<meta name="description" content="How to introduce the AT Tool Finder to students, match free tools to IEP and 504 accommodations, and use AI as a support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f0; --surface: #ffffff; --ink: #1f2a2e; --muted: #4f5d62; --line: #e3dccf;
+    --accent: #0f6b5c; --accent-ink: #ffffff; --accent-soft: #e2f1ed; --sun: #f2b33d; --sun-soft: #fdf0d3;
+    --focus: #1a4fd6; --radius: 14px; --base: 18px;
+    --body-font: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+    --head-font: "Fraunces", Georgia, serif;
+  }
+  body.hc { --bg:#000; --surface:#0b0b0b; --ink:#fff; --muted:#e8e8e8; --line:#fff; --accent:#ffe14d; --accent-ink:#000; --accent-soft:#222200; --sun:#ffe14d; --sun-soft:#1a1a00; --focus:#00e5ff; }
+  body.size1 { --base: 21px; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { font-size: var(--base); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body-font); line-height: 1.55; overflow-x: clip; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--bg); padding: .5rem 1rem; }
+  .skip:focus { left: 1rem; top: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.1rem; }
+  .settings { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .settings .wrap { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; padding-top: .45rem; padding-bottom: .45rem; font-size: .8rem; }
+  .sbtn { font: inherit; font-size: .8rem; background: transparent; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: .25rem .75rem; cursor: pointer; }
+  .sbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  header { padding: 2.2rem 0 1rem; }
+  .eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-family: var(--head-font); font-size: 2.1rem; line-height: 1.15; margin: 0 0 .6rem; }
+  h2 { font-family: var(--head-font); font-size: 1.45rem; margin: 0 0 .5rem; }
+  h3 { font-size: 1.02rem; margin: 0 0 .3rem; }
+  .lede { color: var(--muted); font-size: 1.05rem; max-width: 42rem; margin: 0; }
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  .jump a { display: inline-block; font-size: .82rem; font-weight: 700; padding: .35rem .8rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); }
+  section { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.4rem; margin-top: 1.2rem; scroll-margin-top: 1rem; }
+  section > p.sub { color: var(--muted); margin: -.2rem 0 1rem; font-size: .92rem; }
+  .script { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .script li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .8rem; align-items: start; }
+  .time { font-family: var(--head-font); font-size: 1.3rem; color: var(--accent); line-height: 1.2; }
+  .say { background: var(--bg); border-left: 4px solid var(--sun); border-radius: 0 8px 8px 0; padding: .5rem .8rem; font-size: .9rem; margin: .3rem 0 0; }
+  .share { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.3rem; align-items: start; }
+  .share img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+  .share ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+  .share li { margin-bottom: .4rem; }
+  .linkbox { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: .8rem; }
+  .linkbox code { background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; padding: .35rem .6rem; font-size: .85rem; overflow-wrap: anywhere; }
+  .btn { font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; border-radius: 999px; padding: .4rem 1rem; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); text-decoration: none; display: inline-block; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem .6rem; border-bottom: 1.5px solid var(--line); }
+  th { font-size: .8rem; color: var(--muted); }
+  td:first-child { font-weight: 700; }
+  .note { font-size: .85rem; background: var(--sun-soft); border-radius: 10px; padding: .7rem .9rem; margin-top: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .9rem; }
+  .card { border: 1.5px solid var(--line); border-radius: 12px; padding: .9rem 1rem; background: var(--surface); display: flex; flex-direction: column; gap: .5rem; }
+  .card p { margin: 0; font-size: .88rem; }
+  .card blockquote { margin: 0; padding: .6rem .8rem; background: var(--bg); border-left: 4px solid var(--sun); border-radius: 0 8px 8px 0; font-size: .86rem; white-space: pre-wrap; }
+  .card .row { margin-top: auto; }
+  .tag { font-size: .7rem; font-weight: 700; color: var(--accent); }
+  .facts { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+  .facts li { margin-bottom: .45rem; }
+  footer { padding: 1.6rem 0 2.6rem; font-size: .8rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.7rem; }
+    section { padding: 1.2rem 1rem; }
+    .share { grid-template-columns: 1fr; }
+    .share img { max-width: 12rem; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { padding: .6rem 0; border-bottom: 1.5px solid var(--line); }
+    td { border: 0; padding: .15rem 0; }
+    td::before { content: attr(data-l) ": "; font-weight: 700; color: var(--muted); font-size: .78rem; }
+    td:first-child::before { content: ""; }
+    .script li { grid-template-columns: 1fr; gap: .2rem; }
+  }
+  @media print {
+    .settings, .jump, .btn, .skip { display: none !important; }
+    body { background: #fff; }
+    section { border: 0; padding: 0; margin-top: 1.4rem; break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the teacher guide</a>
+<div class="settings" role="region" aria-label="Page settings">
+  <div class="wrap">
+    <a href="./">&larr; Back to the AT Tool Finder</a>
+    <span>
+      <button class="sbtn" id="sizeBtn" aria-pressed="false">Bigger text</button>
+      <button class="sbtn" id="hcBtn" aria-pressed="false">High contrast</button>
+      <button class="sbtn" id="printBtn">Print this guide</button>
+    </span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Teacher guide</p>
+    <h1>Get your students using free assistive tech this week</h1>
+    <p class="lede">The AT Tool Finder helps students with disabilities find free and low-cost tools for reading, writing, focus, math, and more. It also shows them how to use AI as a support, not a shortcut. Here's how to introduce it, connect it to accommodations, and keep the momentum going.</p>
+    <ul class="jump" aria-label="On this page">
+      <li><a href="#intro">5-minute intro</a></li>
+      <li><a href="#share">Share it</a></li>
+      <li><a href="#match">Match to accommodations</a></li>
+      <li><a href="#ai">AI for teachers</a></li>
+      <li><a href="#buzz">Build excitement</a></li>
+      <li><a href="#know">Good to know</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section id="intro" aria-labelledby="introH">
+    <h2 id="introH">Introduce it in 5 minutes</h2>
+    <p class="sub">Use this at the start of class, in advisory, or at the end of an AT session. Say it in your own words.</p>
+    <ol class="script">
+      <li><span class="time">0:00</span><div><h3>Hook</h3><p class="say">"Raise your hand if you've ever read a whole page and then realized you didn't remember any of it. Me too. Today I'm showing you free tools that make that happen less."</p></div></li>
+      <li><span class="time">1:00</span><div><h3>Explain assistive tech</h3><p class="say">"Glasses are assistive technology. So are captions and spell check. These tools aren't cheating, and you don't need a diagnosis to use them. They just make school work better for your brain."</p></div></li>
+      <li><span class="time">2:00</span><div><h3>Scan and explore</h3><p class="say">"Scan the QR code and answer the four questions. It takes about two minutes, and nothing you type gets saved or sent anywhere."</p></div></li>
+      <li><span class="time">4:00</span><div><h3>Show one tool live</h3><p class="say">Open the Reading lab under "Try it now." Paste in a paragraph from today's reading, change the font and spacing, and press "Read it to me." Ask: "Which version is easier?"</p></div></li>
+      <li><span class="time">5:00</span><div><h3>Make a plan</h3><p class="say">"Pick one tool and use it at least three times this week. On Friday, tell me if it helped. Save it to your list so you can find it again."</p></div></li>
+    </ol>
+  </section>
+
+  <section id="share" aria-labelledby="shareH">
+    <h2 id="shareH">Share it with students</h2>
+    <div class="share">
+      <img src="AT_Tool_Finder_QR.png" alt="QR code that opens the AT Tool Finder at drhabersham.github.io/at-tool-finder">
+      <div>
+        <div class="linkbox">
+          <code id="siteLink">https://drhabersham.github.io/at-tool-finder/</code>
+          <button class="btn" data-copytext="https://drhabersham.github.io/at-tool-finder/">Copy link</button>
+          <a class="btn ghost" href="AT_Tool_Finder_QR.png" download>Download QR code</a>
+        </div>
+        <ul>
+          <li>Post the link in Google Classroom, Canvas, or your class website.</li>
+          <li>Put the QR code on a slide, a handout, or a poster by the door.</li>
+          <li>Send it to case managers, counselors, and 504 coordinators so they can add it to student resource lists.</li>
+          <li>Students don't need an account or login. It works on Chromebooks, laptops, tablets, and phones.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="match" aria-labelledby="matchH">
+    <h2 id="matchH">Match tools to accommodations</h2>
+    <p class="sub">Common IEP and 504 accommodations, the free tools that support them, and an AI prompt students can try. Every tool listed is in the Tool Finder.</p>
+    <table>
+      <thead><tr><th scope="col">Accommodation</th><th scope="col">Free tools that support it</th><th scope="col">AI prompt to try</th></tr></thead>
+      <tbody id="matchBody"></tbody>
+    </table>
+    <p class="note">Tools support accommodations. They don't replace what's in a student's plan. Talk with the IEP or 504 team before changing supports, and check your district's approved-apps list before students create accounts.</p>
+  </section>
+
+  <section id="ai" aria-labelledby="aiH">
+    <h2 id="aiH">AI prompts that save teachers time</h2>
+    <p class="sub">Use these with your district's approved AI tool to make materials more accessible. Paste in your own content where you see [brackets].</p>
+    <div class="grid" id="tPrompts"></div>
+    <p class="note"><b>Protect student privacy.</b> Don't paste student names, IEP details, grades, or other personal information into an AI tool unless your district has approved it for student data.</p>
+  </section>
+
+  <section id="buzz" aria-labelledby="buzzH">
+    <h2 id="buzzH">Build excitement</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">1 week</span><h3>Tool Challenge</h3><p>Each student picks one tool and uses it for a week. On Friday, they share a 30-second "this helped me" story or a sticky note on a class board. Peer stories sell tools better than any slide.</p></div>
+      <div class="card"><span class="tag">Ongoing</span><h3>AT Passport</h3><p>Students keep a card or Google Doc and check off each tool they try, with a one-line rating. Celebrate when someone finds their "go-to" tool.</p></div>
+      <div class="card"><span class="tag">10 minutes</span><h3>Before and after demo</h3><p>Show a dense textbook paragraph as is. Then show it in the Reading lab with new spacing and read-aloud, then rewritten with the AI prompt "Make a reading easier." Ask students which version they'd rather study from.</p></div>
+      <div class="card"><span class="tag">Unit or capstone</span><h3>Students as builders</h3><p>Students research a free tool that isn't in the Tool Finder yet, test it, and pitch it to the class. The best picks get added to the site. That gives students ownership, and the list keeps growing.</p></div>
+      <div class="card"><span class="tag">Every class</span><h3>Model it yourself</h3><p>Turn on captions during videos, use read-aloud when you share a document, and use a focus timer for work time. When you use the tools openly, students feel free to use them too.</p></div>
+      <div class="card"><span class="tag">Families</span><h3>Bring families in</h3><p>Send the link home with a short note. Many families don't know about free tools like Bookshare, Live Caption, or the read-aloud features already on their devices.</p></div>
+    </div>
+  </section>
+
+  <section id="know" aria-labelledby="knowH">
+    <h2 id="knowH">Good to know</h2>
+    <ul class="facts">
+      <li><b>Bookshare</b> is free for U.S. students with qualifying print disabilities, from K-12 through college. A teacher or other qualified professional can confirm eligibility.</li>
+      <li><b>Check what your school already pays for.</b> Many districts have licenses for Read&amp;Write, Learning Ally, Co:Writer, or similar tools that students never hear about.</li>
+      <li><b>Built-in tools come first.</b> Every Chromebook, Windows laptop, Mac, iPad, and phone has free read-aloud, dictation, magnification, and captions. Students can use them on any device, at school or at home.</li>
+      <li><b>State AT programs</b> lend devices for free so students can try before anyone buys. Find yours at <a href="https://www.at3center.net">AT3 Center</a>.</li>
+      <li><b>AI and age rules:</b> most AI chatbots require users to be 13 or older, and some ask for parent permission under 18. For K-12, stick with the AI tool your district approves, often Gemini through school Google accounts.</li>
+      <li><b>Prices change.</b> The free plans in the Tool Finder were checked in November 2026. Double-check before recommending a paid upgrade.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Created by Dr. Sherida Habersham &middot; <a href="https://theatclassroom.com">theatclassroom.com</a> &middot; <a href="./">AT Tool Finder</a></p>
+    <p id="copyLive" class="sr" aria-live="polite"></p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const MATCH = [
+    ["Text read aloud or audiobooks", "Immersive Reader, Select-to-speak (Chromebook), Speak Screen (Apple), Bookshare, Learning Ally", "Make a reading easier"],
+    ["Extended time or chunked assignments", "goblin.tools, Pomofocus, Tiimo, Google Calendar", "Break a big assignment into steps"],
+    ["Copy of notes or note-taking support", "Live Caption, Otter.ai, voice typing in Google Docs", "Turn a transcript into notes"],
+    ["Speech-to-text or a scribe", "Voice typing in Google Docs, Dictate in Word, built-in dictation, Voice Access", "Write by talking"],
+    ["Large print or magnification", "Magnifier and zoom, Seeing AI, Be My Eyes, Desmos", "Turn a worksheet into a simple list"],
+    ["Captions or interpreter support", "Live Caption, Live Transcribe, YouTube transcripts, Ava", "Fill in what I missed"],
+    ["Calculator or math supports", "Desmos, GeoGebra, ModMath, Khan Academy", "Coach me through a problem"],
+    ["Reduced distractions or breaks", "Focus modes, LeechBlock, myNoise, Forest, Finch", "Plan my homework night"],
+    ["Spelling and grammar supports", "Read&Write, Grammarly (free), LanguageTool, Co:Writer", "Get feedback on my draft"],
+    ["Alternative communication (AAC)", "Cboard, Live Speech (Apple), Proloquo2Go", "Practice a conversation"],
+    ["Directions read or clarified", "Immersive Reader, Read Aloud in Edge, Google Lens", "Understand any assignment"]
+  ];
+  $("matchBody").innerHTML = MATCH.map((r) =>
+    `<tr><td>${esc(r[0])}</td><td data-l="Tools">${esc(r[1])}</td><td data-l="AI prompt">"${esc(r[2])}"</td></tr>`).join("");
+
+  const TP = [
+    ["Reading", "Level a reading", "Rewrite this passage at a [grade] reading level. Keep every key idea and the vocabulary words students need for the unit. Bold those words and add a short definition in parentheses. Then write 3 comprehension questions.\n\n[paste the passage]"],
+    ["Writing", "Make a graphic organizer", "Create a fill-in graphic organizer for students writing a [type of essay] about [topic]. Use clear labels, sentence starters for each section, and a short example for the first box."],
+    ["Directions", "Turn directions into a checklist", "Turn these assignment directions into a numbered checklist a student can follow one step at a time. Use short, plain sentences and put any due dates in bold at the top.\n\n[paste the directions]"],
+    ["Vision", "Write alt text and descriptions", "Write alt text (under 125 characters) and a longer description for this chart or image so a student using a screen reader gets the same information as everyone else.\n\n[upload or describe the image]"],
+    ["Routines", "Build a visual schedule", "Create a simple step-by-step visual schedule for [classroom routine, like starting a lab or turning in work]. Give each step an icon idea, a 3 to 6 word label, and an estimated time."],
+    ["Families", "Write a family note", "Write a short, friendly note to families explaining that our class uses free assistive technology tools, including built-in read-aloud and the AT Tool Finder at https://drhabersham.github.io/at-tool-finder/. Keep it under 150 words and in plain language."]
+  ];
+  $("tPrompts").innerHTML = TP.map((p, i) =>
+    `<div class="card"><span class="tag">${esc(p[0])}</span><h3>${esc(p[1])}</h3><blockquote id="tp${i}">${esc(p[2])}</blockquote><div class="row"><button class="btn" data-copy="tp${i}">Copy prompt<span class="sr">: ${esc(p[1])}</span></button></div></div>`).join("");
+
+  function copyText(text, btn) {
+    const done = (ok) => {
+      const label = btn.firstChild.nodeValue;
+      btn.firstChild.nodeValue = ok ? "Copied!" : "Select and copy";
+      $("copyLive").textContent = ok ? "Copied." : "Copy didn't work. Select the text and copy it.";
+      setTimeout(() => { btn.firstChild.nodeValue = label; }, 2000);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch (e) { return false; }
+    };
+    try { navigator.clipboard.writeText(text).then(() => done(true), () => done(fallback())); }
+    catch (e) { done(fallback()); }
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-copy]");
+    if (a) copyText($(a.dataset.copy).textContent, a);
+    const b = e.target.closest("[data-copytext]");
+    if (b) copyText(b.dataset.copytext, b);
+  });
+
+  const pref = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const setPref = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const toggle = (btn, cls, key) => {
+    let on = pref(key) === "1";
+    document.body.classList.toggle(cls, on); btn.setAttribute("aria-pressed", on);
+    btn.addEventListener("click", () => { on = !on; document.body.classList.toggle(cls, on); btn.setAttribute("aria-pressed", on); setPref(key, on ? "1" : "0"); });
+  };
+  toggle($("hcBtn"), "hc", "atf_hc");
+  toggle($("sizeBtn"), "size1", "atf_tsize");
+  $("printBtn").addEventListener("click", () => window.print());
+}
+</script>
+</body>
+</html>

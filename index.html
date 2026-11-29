@@ -7,7 +7,7 @@
 <meta name="description" content="A free guide that helps students with disabilities find free and low-cost assistive technology tools for school tasks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fbf7f0;
@@ -181,6 +181,41 @@
   .fill { font-size: .78rem; color: var(--muted); margin: 0 0 1rem; }
   @media print { .copy { display: none; } }
 
+
+  .herolinks { margin: .8rem 0 0; font-size: .9rem; font-weight: 700; display: flex; gap: .6rem; flex-wrap: wrap; }
+
+  /* Try it now */
+  .try { margin-top: 2.2rem; }
+  .try > h2 { font-size: 1.6rem; margin-bottom: .2rem; }
+  .try > p { color: var(--muted); margin: 0 0 1rem; }
+  .panel { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.2rem; margin-bottom: 1.1rem; }
+  .panel h3 { margin-top: 0; }
+  .panel .sub { font-size: .85rem; color: var(--muted); margin: -.4rem 0 1rem; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .8rem 1rem; margin-bottom: 1rem; }
+  .ctl label, .ctl .lbl { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .25rem; }
+  .ctl select, .ctl input[type=range] { width: 100%; font: inherit; font-size: .85rem; }
+  .ctl select { padding: .35rem .5rem; border-radius: 8px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+  .swatches { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .sw { width: 2.1rem; height: 2.1rem; border-radius: 8px; border: 2px solid var(--line); cursor: pointer; }
+  .sw[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btnrow { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .9rem; }
+  .passwrap { position: relative; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); }
+  #passage { padding: 1.2rem 1.3rem; font-size: 18px; line-height: 1.6; letter-spacing: 0; word-spacing: 0; background: #ffffff; color: #1f2a2e; min-height: 8rem; transition: background .2s; }
+  #passage .w.on { background: #ffe14d; color: #000; border-radius: 3px; }
+  .shade { position: absolute; left: 0; right: 0; background: rgba(20,20,20,.55); pointer-events: none; display: none; }
+  .ruler-on .shade { display: block; }
+  #shadeTop { top: 0; }
+  #shadeBot { bottom: 0; }
+  .own { margin-top: .9rem; }
+  .own textarea { min-height: 4rem; }
+  .timer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.2rem; align-items: center; }
+  .clock { font-family: var(--head-font); font-size: clamp(3rem, 12vw, 5.2rem); font-variant-numeric: tabular-nums; line-height: 1; text-align: center; }
+  .bar { height: .7rem; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: .7rem; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+  .tstate { text-align: center; font-size: .85rem; color: var(--muted); margin-top: .4rem; min-height: 1.3em; }
+  .presets .chip[aria-pressed="true"] strong::before { content: ""; }
+  @media (max-width: 600px) { .timer { grid-template-columns: 1fr; } }
+
   .empty { color: var(--muted); font-style: italic; }
 
   footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.4rem; font-size: .8rem; color: var(--muted); }
@@ -192,7 +227,7 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   @media print {
-    .settings, .progress, .nav, .tools-actions, .save, header.hero .lede, footer .noprint { display: none !important; }
+    .try, .herolinks, .settings, .progress, .nav, .tools-actions, .save, header.hero .lede, footer .noprint { display: none !important; }
     body { background: #fff; }
     .card { border: 0; padding: 0; }
     .tool { break-inside: avoid; }
@@ -217,6 +252,7 @@
     <p class="eyebrow">AT Tool Finder</p>
     <h1>Find <span class="mark">free and low-cost</span> tools that fit how you learn</h1>
     <p class="lede">Answer four quick questions. You'll get a short list of tools you can start using today, plus who to ask for more help. No sign-up, and nothing you type leaves this page.</p>
+    <p class="herolinks"><a href="#try">Try the tools right now</a> <span aria-hidden="true">&middot;</span> <a href="teachers.html">Teacher guide</a></p>
     <ol class="progress" id="progress" aria-label="Your progress">
       <li>1. About you</li><li>2. What's hard</li><li>3. Your tasks</li><li>4. Your devices</li><li>Your toolkit</li>
     </ol>
@@ -353,6 +389,68 @@
     <div class="help" id="help"></div>
   </section>
 
+
+  <section class="try" id="try" aria-labelledby="tryH">
+    <h2 id="tryH">Try it now</h2>
+    <p>Test a few tools right here. Nothing to install. Play with the settings until reading feels easier.</p>
+
+    <div class="panel" aria-labelledby="readH">
+      <h3 id="readH">Reading lab</h3>
+      <p class="sub">Change how text looks and sounds. Notice which settings make your eyes and brain relax.</p>
+      <div class="controls">
+        <div class="ctl"><label for="pFont">Font</label>
+          <select id="pFont">
+            <option value="Georgia, serif">Book style (Georgia)</option>
+            <option value="'Atkinson Hyperlegible', sans-serif">Atkinson Hyperlegible</option>
+            <option value="Lexend, sans-serif">Lexend</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+          </select></div>
+        <div class="ctl"><label for="pSize">Text size</label><input type="range" id="pSize" min="14" max="34" value="18"></div>
+        <div class="ctl"><label for="pLine">Space between lines</label><input type="range" id="pLine" min="12" max="30" value="16"></div>
+        <div class="ctl"><label for="pLetter">Space between letters</label><input type="range" id="pLetter" min="0" max="20" value="0"></div>
+        <div class="ctl"><span class="lbl" id="tintL">Background color</span>
+          <div class="swatches" role="group" aria-labelledby="tintL" id="swatches"></div></div>
+        <div class="ctl"><label for="pRate">Reading speed</label><input type="range" id="pRate" min="5" max="15" value="9"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn small" id="pSpeak">Read it to me</button>
+        <button class="btn small ghost" id="pRuler" aria-pressed="false">Reading ruler</button>
+        <button class="btn small ghost" id="rUp" hidden>Ruler up</button>
+        <button class="btn small ghost" id="rDown" hidden>Ruler down</button>
+        <button class="btn small ghost" id="pReset">Reset</button>
+      </div>
+      <div class="passwrap" id="passwrap">
+        <div id="passage" aria-live="off"></div>
+        <div class="shade" id="shadeTop"></div><div class="shade" id="shadeBot"></div>
+      </div>
+      <div class="own">
+        <label class="textlabel" for="ownText">Try it with your own reading</label>
+        <textarea id="ownText" placeholder="Paste a paragraph from an assignment here, then press Use my text."></textarea>
+        <div class="btnrow" style="margin-top:.5rem"><button class="btn small ghost" id="useOwn">Use my text</button></div>
+      </div>
+    </div>
+
+    <div class="panel" aria-labelledby="timerH">
+      <h3 id="timerH">Focus timer</h3>
+      <p class="sub">Work in short sprints with breaks in between. Pick a length, press start, and work on one thing until it ends.</p>
+      <div class="timer">
+        <div>
+          <div class="clock" id="clock" role="timer" aria-label="Time left">25:00</div>
+          <div class="bar" aria-hidden="true"><span id="tbar"></span></div>
+          <p class="tstate" id="tstate" aria-live="polite"></p>
+        </div>
+        <div>
+          <div class="chips presets" id="presets" style="margin-bottom:.8rem">
+            <button class="chip" data-min="5" aria-pressed="false"><strong>5 min</strong><small>Quick start</small></button>
+            <button class="chip" data-min="15" aria-pressed="false"><strong>15 min</strong><small>Short sprint</small></button>
+            <button class="chip" data-min="25" aria-pressed="true"><strong>25 min</strong><small>Classic focus</small></button>
+          </div>
+          <div class="btnrow"><button class="btn" id="tStart">Start</button><button class="btn ghost" id="tReset">Reset</button></div>
+          <label style="font-size:.85rem"><input type="checkbox" id="tSound" checked> Play a soft chime when time is up</label>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -949,10 +1047,145 @@
     } catch (e) { return false; }
   }
 
+
+  /* ---------- Try it now: reading lab ---------- */
+  var SAMPLE = "Every time it rains, water starts a long trip. Some of it soaks into the ground and feeds plants. Some runs into streams and rivers that carry it to the ocean. The sun warms the ocean, and tiny drops of water rise into the air as vapor. High in the sky, the vapor cools and turns back into droplets that gather into clouds. When the droplets get heavy enough, they fall as rain or snow, and the trip starts all over again. Scientists call this the water cycle.";
+  var passage = $("passage"), pText = SAMPLE, wordStarts = [];
+  function buildPassage(text) {
+    pText = text; wordStarts = [];
+    var html = "", re = /\S+/g, m, last = 0, i = 0;
+    while ((m = re.exec(text))) {
+      html += esc(text.slice(last, m.index)).replace(/\n/g, "<br>");
+      html += '<span class="w" data-i="' + i + '">' + esc(m[0]) + '</span>';
+      wordStarts.push(m.index); last = m.index + m[0].length; i++;
+    }
+    passage.innerHTML = html + esc(text.slice(last));
+  }
+  buildPassage(SAMPLE);
+  var TINTS = [["#ffffff","#1f2a2e","White"],["#fbf3dc","#1f2a2e","Cream"],["#dff0fa","#1f2a2e","Light blue"],["#e3f4e1","#1f2a2e","Light green"],["#f6e3ef","#1f2a2e","Light pink"],["#1b1f22","#f2f2f2","Dark"]];
+  $("swatches").innerHTML = TINTS.map(function (t, i) {
+    return '<button class="sw" style="background:' + t[0] + '" data-tint="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="' + t[2] + '"></button>';
+  }).join("");
+  function applyLab() {
+    passage.style.fontFamily = $("pFont").value;
+    passage.style.fontSize = $("pSize").value + "px";
+    passage.style.lineHeight = ($("pLine").value / 10).toFixed(1);
+    passage.style.letterSpacing = ($("pLetter").value / 100).toFixed(2) + "em";
+    passage.style.wordSpacing = ($("pLetter").value / 50).toFixed(2) + "em";
+    placeRuler(rulerY);
+  }
+  ["pFont","pSize","pLine","pLetter"].forEach(function (id) { $(id).addEventListener("input", applyLab); });
+  $("swatches").addEventListener("click", function (e) {
+    var b = e.target.closest(".sw"); if (!b) return;
+    var t = TINTS[+b.dataset.tint];
+    passage.style.background = t[0]; passage.style.color = t[1];
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b); });
+  });
+  $("pReset").onclick = function () {
+    $("pFont").selectedIndex = 0; $("pSize").value = 18; $("pLine").value = 16; $("pLetter").value = 0; $("pRate").value = 9;
+    $("swatches").children[0].click(); setRuler(false); applyLab();
+  };
+  $("useOwn").onclick = function () {
+    var t = $("ownText").value.trim();
+    if (!t) { $("ownText").focus(); return; }
+    if (synth) synth.cancel();
+    buildPassage(t.slice(0, 4000)); applyLab(); if (rulerOn) setRuler(true);
+    $("passwrap").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  // Read aloud with word highlighting
+  var labSpeaking = false;
+  function clearWord() { var on = passage.querySelector(".w.on"); if (on) on.classList.remove("on"); }
+  function labStop() { labSpeaking = false; clearWord(); $("pSpeak").textContent = "Read it to me"; }
+  $("pSpeak").onclick = function () {
+    if (!synth) { $("pSpeak").textContent = "Read aloud isn't supported here"; return; }
+    if (labSpeaking || synth.speaking) { synth.cancel(); labStop(); return; }
+    stopSpeaking();
+    var u = new SpeechSynthesisUtterance(pText);
+    u.rate = $("pRate").value / 10;
+    u.onboundary = function (ev) {
+      if (ev.name && ev.name !== "word") return;
+      var idx = 0;
+      for (var k = 0; k < wordStarts.length; k++) { if (wordStarts[k] <= ev.charIndex) idx = k; else break; }
+      clearWord();
+      var w = passage.querySelector('.w[data-i="' + idx + '"]');
+      if (w) { w.classList.add("on"); if (rulerOn) placeRuler(w.offsetTop + w.offsetHeight / 2); }
+    };
+    u.onend = labStop; u.onerror = labStop;
+    labSpeaking = true; $("pSpeak").textContent = "Stop reading";
+    synth.speak(u);
+  };
+
+  // Reading ruler
+  var rulerOn = false, rulerY = 40;
+  function lineH() { return parseFloat(getComputedStyle(passage).lineHeight) || 28; }
+  function placeRuler(y) {
+    var h = passage.offsetHeight, band = lineH() * 1.15;
+    rulerY = Math.max(band / 2, Math.min(h - band / 2, y));
+    $("shadeTop").style.height = Math.max(0, rulerY - band / 2) + "px";
+    $("shadeBot").style.height = Math.max(0, h - rulerY - band / 2) + "px";
+  }
+  function setRuler(on) {
+    rulerOn = on;
+    $("passwrap").classList.toggle("ruler-on", on);
+    $("pRuler").setAttribute("aria-pressed", on);
+    $("rUp").hidden = $("rDown").hidden = !on;
+    if (on) placeRuler(parseFloat(getComputedStyle(passage).paddingTop) + lineH() / 2);
+  }
+  $("pRuler").onclick = function () { setRuler(!rulerOn); };
+  $("rUp").onclick = function () { placeRuler(rulerY - lineH()); };
+  $("rDown").onclick = function () { placeRuler(rulerY + lineH()); };
+  function movePointer(clientY) { if (!rulerOn) return; placeRuler(clientY - passage.getBoundingClientRect().top); }
+  passage.addEventListener("mousemove", function (e) { movePointer(e.clientY); });
+  passage.addEventListener("touchmove", function (e) { if (e.touches[0]) movePointer(e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("resize", function () { if (rulerOn) placeRuler(rulerY); });
+
+  /* ---------- Try it now: focus timer ---------- */
+  var tTotal = 25 * 60, tLeft = tTotal, tInt = null, audioCtx = null;
+  function fmt(n) { var m = Math.floor(n / 60), sec = n % 60; return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec; }
+  function drawTimer() {
+    $("clock").textContent = fmt(tLeft);
+    $("tbar").style.width = ((tTotal - tLeft) / tTotal * 100) + "%";
+    document.title = tInt ? fmt(tLeft) + " | AT Tool Finder" : "AT Tool Finder | Free and Low-Cost Tools for Students";
+  }
+  function chime() {
+    if (!$("tSound").checked || !audioCtx) return;
+    try {
+      [523.25, 659.25, 783.99].forEach(function (f, i) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain(), t0 = audioCtx.currentTime + i * 0.35;
+        o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+        o.start(t0); o.stop(t0 + 1);
+      });
+    } catch (e) {}
+  }
+  function stopTimer() { clearInterval(tInt); tInt = null; $("tStart").textContent = "Start"; }
+  $("tStart").onclick = function () {
+    try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {}
+    if (tInt) { stopTimer(); $("tstate").textContent = "Paused. Press Start when you're ready."; drawTimer(); return; }
+    if (tLeft <= 0) tLeft = tTotal;
+    $("tStart").textContent = "Pause"; $("tstate").textContent = "Focus time. One task only.";
+    tInt = setInterval(function () {
+      tLeft--; drawTimer();
+      if (tLeft <= 0) { stopTimer(); drawTimer(); $("tstate").textContent = "Time's up! Stand up, stretch, and take a 5-minute break."; chime(); }
+    }, 1000);
+    drawTimer();
+  };
+  $("tReset").onclick = function () { stopTimer(); tLeft = tTotal; $("tstate").textContent = ""; drawTimer(); };
+  $("presets").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-min]"); if (!b) return;
+    e.stopPropagation();
+    stopTimer(); tTotal = tLeft = +b.dataset.min * 60; $("tstate").textContent = "";
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b); });
+    drawTimer();
+  });
+  drawTimer();
+
   /* ---------- Speech ---------- */
   var synth = window.speechSynthesis;
   function stopSpeaking() {
     if (synth) synth.cancel();
+    labStop();
     $("speakBtn").setAttribute("aria-pressed", "false"); $("speakBtn").textContent = "Read this to me";
     $("readResults").textContent = "Read my results aloud";
   }
