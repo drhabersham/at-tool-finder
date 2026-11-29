@@ -159,6 +159,28 @@
   .help li { margin-bottom: .35rem; }
   .crisis { font-size: .85rem; margin-top: .8rem; padding: .6rem .9rem; border-radius: 10px; background: var(--accent-soft); }
 
+
+  /* AI Study Buddy */
+  .ai { margin-top: 2rem; border: 2px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.2rem; background: linear-gradient(180deg, var(--sun-soft), var(--surface) 9rem); }
+  body.hc .ai { background: var(--surface); }
+  .ai h3 { margin-top: 0; font-size: 1.3rem; }
+  .ai .intro { margin: 0 0 1rem; font-size: .92rem; color: var(--muted); }
+  .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem; list-style: none; padding: 0; margin: 0 0 1.2rem; }
+  .rules li { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: .55rem .75rem; font-size: .82rem; }
+  .rules b { display: block; font-size: .88rem; }
+  .prompt { border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); padding: .9rem 1rem; display: flex; flex-direction: column; gap: .5rem; }
+  .prompt .tag { font-size: .7rem; font-weight: 700; color: var(--accent); text-transform: none; }
+  .prompt h4 { margin: 0; font-size: 1rem; }
+  .prompt blockquote { margin: 0; padding: .65rem .8rem; background: var(--bg); border-left: 4px solid var(--sun); border-radius: 0 8px 8px 0; font-size: .87rem; white-space: pre-wrap; }
+  .prompt .why { font-size: .78rem; color: var(--muted); margin: 0; }
+  .prompt .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .copy { font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: .35rem .9rem; }
+  .ailinks { font-size: .8rem; display: flex; gap: .7rem; flex-wrap: wrap; margin: 1rem 0 .3rem; align-items: center; }
+  .ailinks a { font-weight: 700; }
+  .agenote { font-size: .78rem; color: var(--muted); margin: .4rem 0 0; }
+  .fill { font-size: .78rem; color: var(--muted); margin: 0 0 1rem; }
+  @media print { .copy { display: none; } }
+
   .empty { color: var(--muted); font-style: italic; }
 
   footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.4rem; font-size: .8rem; color: var(--muted); }
@@ -307,6 +329,27 @@
     </div>
     <p class="sr" id="liveCount" aria-live="polite"></p>
     <div id="results"></div>
+    <section class="ai" id="ai" aria-labelledby="aiH">
+      <h3 id="aiH">Your AI Study Buddy</h3>
+      <p class="intro">AI chatbots can be assistive tools too. Used the right way, they help you understand, plan, and get started. They don't do the work for you. Copy a prompt, paste it into ChatGPT, Gemini, or Perplexity, and fill in the parts in [brackets].</p>
+      <ul class="rules" aria-label="Smart AI rules">
+        <li><b>Check the rules first</b>Every teacher has their own AI policy. Ask before you use it on graded work.</li>
+        <li><b>Learn, don't copy</b>Ask AI to explain, coach, and quiz you. Turn in your own thinking.</li>
+        <li><b>Double-check it</b>AI can sound sure and still be wrong. Check facts with your book or teacher.</li>
+        <li><b>Keep private info private</b>Don't paste your full name, address, passwords, or health details.</li>
+        <li><b>People come first</b>If you're stuck or upset, talk to a teacher, counselor, or someone you trust.</li>
+      </ul>
+      <div class="ailinks">Open an AI tool:
+        <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT<span class="sr"> (opens in a new tab)</span></a>
+        <a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <p class="agenote" id="ageNote"></p>
+      <h3 style="margin-top:1.3rem">Prompts picked for you</h3>
+      <p class="fill">Tip: if you like a prompt, save it in your notes app so it's ready next time.</p>
+      <div class="grid" id="prompts"></div>
+      <p class="sr" id="copyLive" aria-live="polite"></p>
+    </section>
     <div class="help" id="help"></div>
   </section>
 
@@ -794,6 +837,7 @@
     }
     $("results").innerHTML = html;
     $("liveCount").textContent = (onlySaved ? list.length + " saved tools shown." : list.length + " tools found.");
+    renderPrompts();
     renderHelp();
   }
 
@@ -846,6 +890,64 @@
     onlySaved = false; $("showSaved").setAttribute("aria-pressed", "false"); $("showSaved").textContent = "Show only my saved tools";
     go(0);
   };
+
+
+  /* ---------- AI Study Buddy prompts ---------- */
+  var PROMPTS = [
+    {need:"reading", t:"Make a reading easier", p:"Rewrite this text at an easier reading level. Keep every important fact and keep it in order. Use short sentences and bold the key terms. Then ask me 3 questions to check that I understood it.\n\n[paste the paragraph or page here]", why:"You still read it yourself, just in a form that's easier to get through."},
+    {need:"reading", t:"Preview a chapter before reading", p:"I'm about to read [chapter or article title] for [class]. Before I start, give me a 5-bullet preview of the big ideas and 5 vocabulary words I should know, with simple definitions.", why:"Knowing what's coming makes long readings less tiring."},
+    {need:"vision", t:"Describe an image or chart", p:"I have low vision. Describe this chart or picture in detail. Start with the main point, then explain the parts, labels, and any numbers.\n\n[upload or paste the image]", why:"Many AI tools can describe images you upload."},
+    {need:"vision", t:"Turn a worksheet into a simple list", p:"Turn this worksheet into a plain numbered list of questions with no tables or columns, so my screen reader can read it in order.\n\n[paste the worksheet text]", why:"Cleaner layouts work better with screen readers and magnifiers."},
+    {need:"hearing", t:"Turn a transcript into notes", p:"Here is a transcript from my class video. Turn it into clear notes with headings, the main points, and any due dates or instructions the teacher mentioned.\n\n[paste the transcript or captions]", why:"Pair this with Live Caption or YouTube transcripts."},
+    {need:"hearing", t:"Fill in what I missed", p:"In class today we talked about [topic]. I missed some of what was said. Explain the basics of this topic simply and tell me what questions I should ask my teacher to catch up.", why:"Then confirm the details with your teacher."},
+    {need:"focus", t:"Break a big assignment into steps", p:"I have to [describe the assignment] and it's due [day]. Break it into small steps that take 15 to 20 minutes each, and spread them out so I finish a day early. Make the first step really easy.", why:"Getting started is the hardest part. Tiny first steps help."},
+    {need:"focus", t:"Plan my homework night", p:"Tonight I have: [list your homework]. I have [number] hours. Make me a plan with short work blocks, 5-minute breaks, and the hardest thing first when my energy is highest.", why:"A plan takes the guessing out of where to start."},
+    {need:"writing", t:"Organize my ideas", p:"Here's my brain dump for an essay about [topic]. Help me sort my ideas into an outline with an intro, 3 main points, and a conclusion. Don't write the essay for me, just organize my ideas.\n\n[paste your notes or ideas]", why:"The ideas stay yours. AI just helps you sort them."},
+    {need:"writing", t:"Get feedback on my draft", p:"Read my draft and give me feedback like a kind teacher. Tell me 2 things that work well and 3 things to fix, like spelling, unclear sentences, or missing evidence. Don't rewrite it for me.\n\n[paste your draft]", why:"Feedback, not a rewrite, keeps it your work."},
+    {need:"math", t:"Coach me through a problem", p:"Don't give me the answer. Walk me through this problem one step at a time. After each step, wait for me to try the next part before you go on.\n\n[type the math problem]", why:"This works like a patient tutor who never gets tired."},
+    {need:"math", t:"Explain it a different way", p:"I don't understand [math topic, like slope or fractions]. Explain it using a real-life example, then give me 3 practice problems that start easy and get harder. Check my answers when I send them.", why:"Sometimes a new example is all it takes."},
+    {need:"motor", t:"Write by talking", p:"I'm going to talk out my answer instead of typing it. Clean up my words into complete sentences, fix punctuation, but keep my ideas and my voice.\n\n[paste what you dictated]", why:"Pair this with voice typing so you type less."},
+    {need:"motor", t:"Shortcuts that save effort", p:"I use a [Chromebook, Windows laptop, Mac, iPad] and typing or using a mouse is tiring for me. Teach me the 10 most useful keyboard shortcuts and accessibility settings for schoolwork.", why:"Small shortcuts add up to a lot less strain."},
+    {need:"communication", t:"Ask my teacher for help", p:"Help me write a short, polite email to my teacher asking for [extra time, a copy of the notes, a different seat, etc.]. I have this accommodation: [your accommodation, if you have one]. Keep it friendly and under 100 words.", why:"Speaking up for yourself is a skill. AI can help with the words."},
+    {need:"communication", t:"Practice a conversation", p:"Pretend you're my teacher. I want to practice asking for help because I get nervous. Let me go first, respond like a real teacher would, and then give me one tip on how I did.", why:"Practice makes the real conversation feel easier."},
+    {need:"calm", t:"Make a calm study plan", p:"I have a test on [subject] [tomorrow or day] and I feel overwhelmed. Make me a short, calm study plan with small steps and breaks. Include one quick breathing exercise I can do before I start.", why:"Smaller steps make big tasks feel more doable."},
+    {need:"calm", t:"Quiz me gently", p:"Quiz me on [topic], one question at a time. If I get it wrong, explain it kindly and give me a hint before the answer. Keep track of my score.", why:"Low-pressure practice builds confidence before a test."},
+    {need:"any", t:"Understand any assignment", p:"Here are my assignment directions. Explain in plain words what my teacher wants me to do, list the steps, and tell me what a good finished assignment should include.\n\n[paste the directions]", why:"Great for directions that feel confusing or too long."}
+  ];
+  function renderPrompts() {
+    var picked = PROMPTS.filter(function (p) { return p.need === "any" || !state.needs.length || state.needs.indexOf(p.need) > -1; });
+    if (state.needs.length) picked.sort(function (a, b) { return (a.need === "any") - (b.need === "any"); });
+    $("prompts").innerHTML = picked.map(function (p, i) {
+      var tag = p.need === "any" ? "For any class" : NEEDS[p.need][0];
+      return '<article class="prompt"><span class="tag">' + esc(tag) + '</span><h4>' + esc(p.t) + '</h4>' +
+        '<blockquote id="pr' + i + '">' + esc(p.p) + '</blockquote>' +
+        '<p class="why">' + esc(p.why) + '</p>' +
+        '<div class="row"><button class="copy" data-copy="pr' + i + '">Copy prompt<span class="sr">: ' + esc(p.t) + '</span></button></div></article>';
+    }).join("");
+    $("ageNote").textContent = state.level === "college"
+      ? "Use whichever AI tool your college allows. Many colleges give students free access through their school account."
+      : "Under 18? Use the AI tool your school approves, often Gemini with your school Google account. ChatGPT and Perplexity are for ages 13 and up, and Perplexity asks for a parent's permission if you're under 18.";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (!b) return;
+    var text = $(b.dataset.copy).textContent;
+    function done(ok) {
+      b.firstChild.nodeValue = ok ? "Copied!" : "Select and copy";
+      $("copyLive").textContent = ok ? "Prompt copied. Paste it into your AI tool." : "Copy didn't work. Select the prompt text and copy it.";
+      setTimeout(function () { b.firstChild.nodeValue = "Copy prompt"; }, 2000);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+    } catch (err) { done(fallback(text)); }
+  });
+  function fallback(text) {
+    try {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
 
   /* ---------- Speech ---------- */
   var synth = window.speechSynthesis;
