@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AT Tool Finder | Free and Low-Cost Tools for Students</title>
+<meta name="description" content="A free guide that helps students with disabilities find free and low-cost assistive technology tools for school tasks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --surface: #ffffff;
+    --ink: #1f2a2e;
+    --muted: #4f5d62;
+    --line: #e3dccf;
+    --accent: #0f6b5c;
+    --accent-ink: #ffffff;
+    --accent-soft: #e2f1ed;
+    --sun: #f2b33d;
+    --sun-soft: #fdf0d3;
+    --berry: #a4345b;
+    --focus: #1a4fd6;
+    --radius: 14px;
+    --base: 18px;
+    --body-font: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+    --head-font: "Fraunces", Georgia, serif;
+  }
+  body.hc {
+    --bg: #000000; --surface: #0b0b0b; --ink: #ffffff; --muted: #e8e8e8;
+    --line: #ffffff; --accent: #ffe14d; --accent-ink: #000000; --accent-soft: #222200;
+    --sun: #ffe14d; --sun-soft: #1a1a00; --berry: #ff9ec2; --focus: #00e5ff;
+  }
+  body.plainfont { --head-font: var(--body-font); }
+  body.size1 { --base: 21px; }
+  body.size2 { --base: 25px; }
+
+  * { box-sizing: border-box; }
+  html { font-size: var(--base); }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--body-font); line-height: 1.55;
+  }
+  a { color: var(--accent); }
+  body.hc a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--bg); padding: .5rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; top: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.1rem; }
+
+  /* Settings bar */
+  .settings { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .settings .wrap { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; justify-content: flex-end; padding-top: .45rem; padding-bottom: .45rem; font-size: .8rem; }
+  .settings span { color: var(--muted); margin-right: .2rem; }
+  .sbtn {
+    font: inherit; font-size: .8rem; background: transparent; color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 999px; padding: .25rem .75rem; cursor: pointer;
+  }
+  .sbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  header.hero { padding: 2.2rem 0 1.2rem; }
+  .eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-family: var(--head-font); font-size: 2.1rem; line-height: 1.15; margin: 0 0 .6rem; }
+  h1 .mark { background: linear-gradient(transparent 62%, var(--sun) 62%); padding: 0 .1em; }
+  body.hc h1 .mark { background: none; text-decoration: underline; text-decoration-color: var(--sun); }
+  .lede { font-size: 1.05rem; color: var(--muted); max-width: 40rem; margin: 0; }
+
+  /* Progress */
+  .progress { display: flex; gap: .4rem; list-style: none; padding: 0; margin: 1.4rem 0 0; flex-wrap: wrap; }
+  .progress li { font-size: .78rem; padding: .3rem .7rem; border-radius: 999px; border: 1.5px solid var(--line); color: var(--muted); background: var(--surface); }
+  .progress li.done { border-color: var(--accent); color: var(--accent); }
+  .progress li.now { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+  main { padding-bottom: 3rem; }
+  .card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
+    padding: 1.6rem 1.5rem; margin-top: 1.2rem;
+  }
+  .guide { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1.2rem; }
+  .avatar {
+    flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    background: var(--sun-soft); border: 2px solid var(--sun); display: grid; place-items: center;
+  }
+  .avatar svg { width: 1.4rem; height: 1.4rem; }
+  h2 { font-family: var(--head-font); font-size: 1.45rem; line-height: 1.25; margin: 0 0 .25rem; }
+  h2:focus { outline: none; }
+  .guide p { margin: 0; color: var(--muted); }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 1.3rem; }
+  legend { font-weight: 700; margin-bottom: .6rem; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .chip {
+    font: inherit; font-size: .92rem; text-align: left; cursor: pointer;
+    background: var(--bg); color: var(--ink); border: 2px solid var(--line);
+    border-radius: 12px; padding: .55rem .85rem; display: inline-flex; flex-direction: column; gap: .1rem;
+    transition: border-color .15s, background .15s;
+  }
+  .chip small { color: var(--muted); font-size: .76rem; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .chip[aria-pressed="true"] strong::before { content: "\2713  "; color: var(--accent); }
+  .chips.big .chip { flex: 1 1 15rem; padding: .8rem 1rem; }
+
+  label.textlabel { display: block; font-weight: 700; margin-bottom: .4rem; }
+  textarea {
+    width: 100%; font: inherit; font-size: .95rem; padding: .75rem .9rem; border-radius: 12px;
+    border: 2px solid var(--line); background: var(--bg); color: var(--ink); min-height: 5rem; resize: vertical;
+  }
+  .hint { font-size: .8rem; color: var(--muted); margin: .35rem 0 0; }
+  .heard { margin-top: .6rem; font-size: .85rem; color: var(--accent); min-height: 1.2em; }
+
+  details.dx { margin: .2rem 0 1.3rem; border: 1.5px dashed var(--line); border-radius: 12px; padding: .7rem 1rem; }
+  details.dx summary { cursor: pointer; font-weight: 700; }
+  details.dx .chips { margin-top: .8rem; }
+
+  .nav { display: flex; gap: .7rem; justify-content: space-between; align-items: center; margin-top: 1.4rem; flex-wrap: wrap; }
+  .btn {
+    font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px; padding: .65rem 1.4rem;
+    border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.small { font-size: .82rem; padding: .4rem .95rem; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* Results */
+  .summary { background: var(--sun-soft); border-radius: 12px; padding: .8rem 1rem; font-size: .88rem; margin-bottom: 1rem; }
+  .tools-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.2rem; }
+  h3 { font-family: var(--head-font); font-size: 1.15rem; margin: 1.6rem 0 .7rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .9rem; }
+  .tool {
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 1rem 1rem .9rem; background: var(--surface);
+    display: flex; flex-direction: column; gap: .45rem;
+  }
+  .tool.top { border: 2.5px solid var(--accent); box-shadow: 6px 6px 0 var(--accent-soft); }
+  body.hc .tool.top { box-shadow: none; }
+  .tool h4 { margin: 0; font-size: 1rem; line-height: 1.3; }
+  .tool p { margin: 0; font-size: .87rem; }
+  .tool .how { color: var(--muted); font-size: .8rem; }
+  .tool .how b { color: var(--ink); }
+  .badges { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .badge { font-size: .7rem; font-weight: 700; padding: .12rem .55rem; border-radius: 999px; border: 1.5px solid currentColor; }
+  .b-free, .b-builtin { color: var(--accent); }
+  .b-freemium { color: #8a5a00; }
+  .b-low { color: var(--berry); }
+  .b-school { color: #3b4fa8; }
+  body.hc .b-freemium, body.hc .b-school { color: var(--sun); }
+  .costnote { font-size: .78rem; color: var(--muted); font-style: italic; }
+  .tool .row { display: flex; gap: .5rem; align-items: center; margin-top: auto; padding-top: .3rem; flex-wrap: wrap; }
+  .tool a.go { font-weight: 700; font-size: .85rem; }
+  .save { font: inherit; font-size: .78rem; cursor: pointer; background: transparent; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: .2rem .7rem; }
+  .save[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: #1f2a2e; }
+
+  .help { border-left: 5px solid var(--sun); background: var(--bg); border-radius: 0 12px 12px 0; padding: .9rem 1.1rem; margin-top: 1.6rem; }
+  .help h3 { margin-top: 0; }
+  .help ul { margin: .3rem 0 0; padding-left: 1.2rem; font-size: .9rem; }
+  .help li { margin-bottom: .35rem; }
+  .crisis { font-size: .85rem; margin-top: .8rem; padding: .6rem .9rem; border-radius: 10px; background: var(--accent-soft); }
+
+  .empty { color: var(--muted); font-style: italic; }
+
+  footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.4rem; font-size: .8rem; color: var(--muted); }
+  footer p { margin: .25rem 0; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 1.7rem; }
+    .card { padding: 1.2rem 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media print {
+    .settings, .progress, .nav, .tools-actions, .save, header.hero .lede, footer .noprint { display: none !important; }
+    body { background: #fff; }
+    .card { border: 0; padding: 0; }
+    .tool { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tool finder</a>
+
+<div class="settings" role="region" aria-label="Display settings">
+  <div class="wrap">
+    <span>Make it easier to read:</span>
+    <button class="sbtn" id="sizeBtn" aria-pressed="false">Bigger text</button>
+    <button class="sbtn" id="hcBtn" aria-pressed="false">High contrast</button>
+    <button class="sbtn" id="fontBtn" aria-pressed="false">One simple font</button>
+    <button class="sbtn" id="speakBtn" aria-pressed="false">Read this to me</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">AT Tool Finder</p>
+    <h1>Find <span class="mark">free and low-cost</span> tools that fit how you learn</h1>
+    <p class="lede">Answer four quick questions. You'll get a short list of tools you can start using today, plus who to ask for more help. No sign-up, and nothing you type leaves this page.</p>
+    <ol class="progress" id="progress" aria-label="Your progress">
+      <li>1. About you</li><li>2. What's hard</li><li>3. Your tasks</li><li>4. Your devices</li><li>Your toolkit</li>
+    </ol>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- STEP 1 -->
+  <section class="card step" id="step0" aria-labelledby="h0">
+    <div class="guide">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></div>
+      <div>
+        <h2 id="h0" tabindex="-1">Hi! Let's find your tools.</h2>
+        <p>First, where are you in school? This helps me point you to the right people for extra support.</p>
+      </div>
+    </div>
+    <fieldset>
+      <legend>I'm in...</legend>
+      <div class="chips big" data-group="level" data-single="true">
+        <button class="chip" data-v="hs" aria-pressed="false"><strong>High school</strong><small>Or middle school</small></button>
+        <button class="chip" data-v="college" aria-pressed="false"><strong>College</strong><small>Community college, university, or trade school</small></button>
+      </div>
+    </fieldset>
+    <div class="nav"><span></span><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card step" id="step1" aria-labelledby="h1x" hidden>
+    <div class="guide">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg></div>
+      <div>
+        <h2 id="h1x" tabindex="-1">What feels hard right now?</h2>
+        <p>Pick as many as you want. You don't need a diagnosis to use this.</p>
+      </div>
+    </div>
+    <fieldset>
+      <legend>Things that get in my way</legend>
+      <div class="chips" data-group="needs" id="needChips"></div>
+    </fieldset>
+
+    <details class="dx">
+      <summary>Or start from a disability you already know about</summary>
+      <p class="hint">Tapping one of these selects the matching areas above. You can change them after.</p>
+      <div class="chips" id="dxChips"></div>
+    </details>
+
+    <label class="textlabel" for="freeText">Or tell me in your own words <span style="font-weight:400">(optional)</span></label>
+    <textarea id="freeText" placeholder="Example: I lose my place when I read long chapters and I forget when homework is due."></textarea>
+    <p class="hint">I'll look for key words and add them to your picks. This stays on your device.</p>
+    <p class="heard" id="heard" aria-live="polite"></p>
+
+    <div class="nav"><button class="btn ghost" data-back>Back</button><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card step" id="step2" aria-labelledby="h2x" hidden>
+    <div class="guide">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></div>
+      <div>
+        <h2 id="h2x" tabindex="-1">Which school tasks do you want help with?</h2>
+        <p>Pick the ones that take the most energy. If you're not sure, skip this.</p>
+      </div>
+    </div>
+    <fieldset>
+      <legend>Help me with...</legend>
+      <div class="chips" data-group="tasks" id="taskChips"></div>
+    </fieldset>
+    <div class="nav"><button class="btn ghost" data-back>Back</button><button class="btn" data-next>Next</button></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card step" id="step3" aria-labelledby="h3x" hidden>
+    <div class="guide">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="10" rx="1.5"/><path d="M1.5 18h16"/><rect x="18" y="8" width="4.5" height="10" rx="1"/></svg></div>
+      <div>
+        <h2 id="h3x" tabindex="-1">What do you use, and what's your budget?</h2>
+        <p>Lots of the best tools are already built into your device for free.</p>
+      </div>
+    </div>
+    <fieldset>
+      <legend>My devices</legend>
+      <div class="chips" data-group="dev" id="devChips"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Budget</legend>
+      <div class="chips big" data-group="budget" data-single="true">
+        <button class="chip" data-v="free" aria-pressed="true"><strong>Free only</strong><small>Includes free versions and tools your school may already pay for</small></button>
+        <button class="chip" data-v="low" aria-pressed="false"><strong>Free or low cost</strong><small>Also show tools that cost a little</small></button>
+      </div>
+    </fieldset>
+    <div class="nav"><button class="btn ghost" data-back>Back</button><button class="btn" data-next>Show my toolkit</button></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="card step" id="step4" aria-labelledby="h4x" hidden>
+    <div class="guide">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></div>
+      <div>
+        <h2 id="h4x" tabindex="-1">Your toolkit</h2>
+        <p>Start with one or two tools. Try each for a week before you decide if it works for you.</p>
+      </div>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div class="tools-actions">
+      <button class="btn small" id="readResults">Read my results aloud</button>
+      <button class="btn small ghost" id="printBtn">Print or save as PDF</button>
+      <button class="btn small ghost" id="showSaved" aria-pressed="false">Show only my saved tools</button>
+      <button class="btn small ghost" id="restart">Start over</button>
+    </div>
+    <p class="sr" id="liveCount" aria-live="polite"></p>
+    <div id="results"></div>
+    <div class="help" id="help"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Created by Dr. Sherida Habersham &middot; <a href="https://theatclassroom.com">theatclassroom.com</a></p>
+    <p>Prices and free plans were checked in November 2026 and can change. Always check the tool's website before you pay for anything.</p>
+    <p class="noprint">This page doesn't collect or send your answers. Saved tools stay in this browser only.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Labels ---------- */
+  var NEEDS = {
+    reading:       ["Reading text", "Words jumble, I lose my place, or reading wears me out"],
+    vision:        ["Seeing print or the screen", "Low vision, blindness, or eye strain"],
+    hearing:       ["Hearing teachers or videos", "Deaf, hard of hearing, or trouble processing speech"],
+    focus:         ["Focus and staying organized", "Getting started, remembering, managing time"],
+    writing:       ["Writing and spelling", "Getting ideas down, spelling, or handwriting"],
+    math:          ["Math and numbers", "Calculations, number sense, lining up problems"],
+    motor:         ["Typing or using a mouse", "Pain, fatigue, or limited hand movement"],
+    communication: ["Speaking or communicating", "Getting words out or reading social cues"],
+    calm:          ["Stress or sensory overload", "Anxiety, noise, or feeling overwhelmed"]
+  };
+  var TASKS = {
+    read:     "Reading assignments and textbooks",
+    notes:    "Taking notes in class",
+    write:    "Writing essays and papers",
+    study:    "Studying and taking tests",
+    math:     "Doing math homework",
+    organize: "Keeping track of homework and due dates",
+    lectures: "Watching videos or online classes",
+    computer: "Using a computer, phone, or tablet",
+    talk:     "Speaking up and communicating"
+  };
+  var DEVICES = {
+    chromebook: "Chromebook", windows: "Windows computer", mac: "Mac",
+    ios: "iPhone or iPad", android: "Android phone or tablet"
+  };
+  var DX = {
+    "Dyslexia": ["reading", "writing"],
+    "ADHD": ["focus", "reading"],
+    "Blind or low vision": ["vision", "reading"],
+    "Deaf or hard of hearing": ["hearing"],
+    "Autism": ["focus", "calm", "communication"],
+    "Dysgraphia": ["writing", "motor"],
+    "Dyscalculia": ["math"],
+    "Physical or motor disability": ["motor", "writing"],
+    "Speech or language disability": ["communication", "writing"],
+    "Auditory processing disorder": ["hearing", "focus"],
+    "Anxiety": ["calm", "focus"],
+    "Concussion or brain injury": ["reading", "focus", "calm"]
+  };
+  var COST = {
+    free:     "Free",
+    builtin:  "Free, built in",
+    freemium: "Free version",
+    school:   "Ask your school",
+    low:      "Low cost"
+  };
+  var ALL = ["chromebook", "windows", "mac", "ios", "android"];
+
+  /* ---------- Tool library ----------
+     c = cost type, cn = cost note, w = what it does, s = how to start
+     dev "web" = works in any browser. lv = levels (default both). */
+  var TOOLS = [
+    // Reading
+    {n:"Immersive Reader (Microsoft)", u:"https://www.microsoft.com/en-us/education/products/learning-tools", c:"free", needs:["reading","vision","focus"], tasks:["read","study"], dev:ALL.concat("web"),
+     w:"Reads text out loud and highlights each word. You can also split words into syllables, add a line focus, and change spacing and colors.",
+     s:"Open a document in Word for the web or OneNote and pick View, then Immersive Reader."},
+    {n:"Read Aloud in Microsoft Edge", u:"https://www.microsoft.com/edge", c:"free", needs:["reading","vision"], tasks:["read","study"], dev:["windows","mac","ios","android"],
+     w:"Reads any web page or PDF out loud with natural-sounding voices.",
+     s:"Open a page in Edge, right-click, and choose Read aloud."},
+    {n:"Select-to-speak (Chromebook)", u:"https://support.google.com/chromebook/answer/177893", c:"builtin", needs:["reading","vision"], tasks:["read","study"], dev:["chromebook"],
+     w:"Highlight any text on your Chromebook and hear it read out loud.",
+     s:"Settings, then Accessibility, then Text-to-speech. Turn on Select-to-speak."},
+    {n:"Speak Screen (Apple)", u:"https://www.apple.com/accessibility/", c:"builtin", needs:["reading","vision"], tasks:["read","study"], dev:["ios","mac"],
+     w:"Your iPhone, iPad, or Mac reads whatever is on the screen out loud.",
+     s:"Settings, then Accessibility, then Spoken Content. Turn on Speak Screen, then swipe down from the top with two fingers."},
+    {n:"Read&Write for Google Chrome", u:"https://www.texthelp.com/products/read-and-write-education/", c:"freemium", cn:"All features free for 30 days, then the basic features stay free. Many schools pay for the full version.", needs:["reading","writing"], tasks:["read","write","study"], dev:["chromebook","windows","mac"],
+     w:"A toolbar that reads text aloud, gives picture dictionaries, and helps with dictation and word prediction.",
+     s:"Add it from the Chrome Web Store, then ask your school if they have a premium license for you."},
+    {n:"NaturalReader", u:"https://www.naturalreaders.com", c:"freemium", needs:["reading","vision"], tasks:["read","study"], dev:["web","ios","android"],
+     w:"Paste text or upload a PDF and listen to it.",
+     s:"Go to the website and paste in tonight's reading."},
+    {n:"Speechify", u:"https://speechify.com", c:"freemium", cn:"The free version is enough for most students. The paid plan is expensive, so skip it unless you really need it.", needs:["reading","focus"], tasks:["read","study"], dev:["web","ios","android","chromebook"],
+     w:"Turns readings, PDFs, and photos of pages into audio you can speed up or slow down.",
+     s:"Snap a photo of a textbook page and press play."},
+    {n:"Bookshare", u:"https://www.bookshare.org", c:"free", cn:"Free for U.S. students with a qualifying disability like dyslexia, low vision, or a physical disability. Someone like a teacher or doctor confirms it.", needs:["reading","vision","motor"], tasks:["read"], dev:ALL.concat("web"),
+     w:"A huge online library of textbooks and books in audio, large print, and braille-ready formats.",
+     s:"Ask your teacher, case manager, or disability services office to help you sign up."},
+    {n:"Learning Ally", u:"https://learningally.org", c:"school", cn:"Many schools provide it at no cost. On your own it's about $135 a year.", needs:["reading"], tasks:["read"], dev:ALL,
+     w:"Human-read audiobooks, including textbooks, with highlighted text you can follow along with.",
+     s:"Ask your school first. You might already have an account."},
+    {n:"Libby", u:"https://libbyapp.com", c:"free", cn:"Free with a public library card.", needs:["reading","vision"], tasks:["read"], dev:["web","ios","android"],
+     w:"Borrow audiobooks and e-books from your public library. You can make the text bigger and change the font.",
+     s:"Get a library card, then sign in to Libby with it. Search for your class novel."},
+    {n:"BeeLine Reader", u:"https://www.beelinereader.com", c:"freemium", needs:["reading","focus","vision"], tasks:["read","study"], dev:["chromebook","windows","mac","ios","android"],
+     w:"Adds a soft color gradient to each line of text so your eyes don't lose their place.",
+     s:"Install the browser extension and try it on a long article."},
+    {n:"Helperbird", u:"https://www.helperbird.com", c:"freemium", needs:["reading","focus","vision"], tasks:["read","study"], dev:["chromebook","windows","mac"],
+     w:"A browser extension that changes fonts, colors, and spacing, adds a reading ruler, and reads pages aloud.",
+     s:"Add the extension and turn on the reading ruler first."},
+    {n:"OpenDyslexic font", u:"https://opendyslexic.org", c:"free", needs:["reading"], tasks:["read","write"], dev:ALL,
+     w:"A free font with weighted letter bottoms that some readers with dyslexia find easier to track.",
+     s:"Install the font or browser extension and see if it helps. It doesn't work for everyone, and that's okay."},
+    {n:"Google Lens", u:"https://lens.google", c:"free", needs:["reading","vision"], tasks:["read","study","math"], dev:["ios","android","chromebook"],
+     w:"Point your camera at printed text to copy it, hear it, or translate it.",
+     s:"Open the Google app, tap the camera icon, and aim it at a worksheet."},
+
+    // Vision
+    {n:"NVDA screen reader", u:"https://www.nvaccess.org", c:"free", cn:"Free. Donations are optional.", needs:["vision"], tasks:["read","write","study","computer"], dev:["windows"],
+     w:"A full screen reader for Windows. It reads everything on screen and works with braille displays.",
+     s:"Download it from NV Access and go through the built-in basics guide."},
+    {n:"VoiceOver (Apple)", u:"https://www.apple.com/accessibility/", c:"builtin", needs:["vision"], tasks:["read","write","computer"], dev:["ios","mac"],
+     w:"Apple's screen reader. Use your device through gestures and speech without needing to see the screen.",
+     s:"Settings, then Accessibility, then VoiceOver. Try VoiceOver Practice before turning it on full time."},
+    {n:"TalkBack (Android)", u:"https://support.google.com/accessibility/android", c:"builtin", needs:["vision"], tasks:["read","write","computer"], dev:["android"],
+     w:"Android's screen reader. It speaks what you touch and lets you navigate by gestures.",
+     s:"Settings, then Accessibility, then TalkBack. The tutorial walks you through the gestures."},
+    {n:"ChromeVox (Chromebook)", u:"https://support.google.com/chromebook/answer/177893", c:"builtin", needs:["vision"], tasks:["read","write","computer"], dev:["chromebook"],
+     w:"The Chromebook screen reader. It reads pages, menus, and documents out loud.",
+     s:"Press Ctrl + Alt + Z to turn it on or off."},
+    {n:"Narrator (Windows)", u:"https://www.microsoft.com/en-us/accessibility/windows", c:"builtin", needs:["vision"], tasks:["read","write","computer"], dev:["windows"],
+     w:"The screen reader built into Windows.",
+     s:"Press the Windows key + Ctrl + Enter to start or stop it."},
+    {n:"Magnifier, zoom, and display settings", c:"builtin", needs:["vision","reading","calm"], tasks:["read","computer","study"], dev:ALL,
+     w:"Every device has a free magnifier, plus bigger and bolder text, dark mode, and high contrast. Small changes can cut eye strain a lot.",
+     s:"Windows: Windows key + plus sign. Mac: Option + Command + 8. Chromebook: Ctrl + Search + M. Phones: look in Accessibility settings."},
+    {n:"Be My Eyes", u:"https://www.bemyeyes.com", c:"free", needs:["vision"], tasks:["read","study","math"], dev:["ios","android"],
+     w:"Connects you by video with a sighted volunteer, or an AI helper, who describes what your camera sees.",
+     s:"Download the app and try the AI describer on a handout."},
+    {n:"Seeing AI", u:"https://www.seeingai.com", c:"free", needs:["vision","reading"], tasks:["read","study"], dev:["ios","android"],
+     w:"Reads printed and handwritten text, describes photos and scenes, and identifies money and products.",
+     s:"Use Document mode to read a full page."},
+
+    // Hearing
+    {n:"Live Caption (built in)", c:"builtin", needs:["hearing","focus"], tasks:["lectures","study"], dev:ALL,
+     w:"Turns any sound playing on your device, like a video or online class, into captions on screen.",
+     s:"Windows 11: Windows key + Ctrl + L. Chrome browser: Settings, Accessibility, Live Caption. iPhone and Mac: Accessibility, Live Captions. Android: press a volume button and tap the caption icon."},
+    {n:"Live Transcribe (Android)", u:"https://www.android.com/accessibility/live-transcribe/", c:"free", needs:["hearing"], tasks:["lectures","notes","talk"], dev:["android"],
+     w:"Shows live captions of people talking around you. Great for class discussions and group work.",
+     s:"Install it from Google Play and set your phone on your desk during class."},
+    {n:"Otter.ai", u:"https://otter.ai", c:"freemium", cn:"Free plan: 300 minutes a month, but each recording stops at 30 minutes.", needs:["hearing","focus","writing","motor"], tasks:["notes","lectures"], dev:["web","ios","android"],
+     w:"Records and transcribes lectures so you can read, search, and review them later.",
+     s:"Ask your teacher before recording. If recording lectures is one of your accommodations, use it."},
+    {n:"Ava", u:"https://www.ava.me", c:"freemium", needs:["hearing"], tasks:["lectures","notes","talk"], dev:["web","ios","android"],
+     w:"Live captions for conversations and group meetings, built by a Deaf-led team.",
+     s:"Try the free plan in a small study group first."},
+    {n:"YouTube captions and transcripts", u:"https://www.youtube.com", c:"free", needs:["hearing","focus"], tasks:["lectures","study"], dev:ALL.concat("web"),
+     w:"Most videos have captions and a full transcript you can read along with, search, or slow down.",
+     s:"Click CC for captions, or open the description and choose Show transcript."},
+
+    // Focus and organization
+    {n:"goblin.tools", u:"https://goblin.tools", c:"free", cn:"The website is free. The phone app costs about $2.", needs:["focus","communication","calm","writing"], tasks:["organize","write","study","talk"], dev:["web","ios","android"],
+     w:"Type a big task like 'write my history paper' and it breaks it into small steps. It can also check the tone of a message or make your writing sound more formal.",
+     s:"Start with Magic ToDo and type in tonight's homework."},
+    {n:"Pomofocus", u:"https://pomofocus.io", c:"free", needs:["focus"], tasks:["study","organize","write"], dev:["web"],
+     w:"A simple timer for 25-minute work sprints with short breaks in between.",
+     s:"Add one task, press start, and work until the bell."},
+    {n:"Forest", u:"https://www.forestapp.cc", c:"freemium", cn:"Free on Android and as a browser extension. Small one-time cost on iPhone.", needs:["focus"], tasks:["study","organize"], dev:["android","ios","chromebook","windows","mac"],
+     w:"Plant a virtual tree that grows while you stay off your phone. Leave the app early and the tree dies.",
+     s:"Set a 25-minute tree before you start homework."},
+    {n:"Google Calendar and Google Tasks", u:"https://calendar.google.com", c:"free", needs:["focus"], tasks:["organize"], dev:ALL.concat("web"),
+     w:"Keep every due date in one place, with reminders on your phone.",
+     s:"Add each due date the day you get it, with a reminder two days before."},
+    {n:"Microsoft To Do", u:"https://to-do.office.com", c:"free", needs:["focus"], tasks:["organize"], dev:ALL.concat("web"),
+     w:"A clean to-do list with due dates, reminders, and a 'My Day' list for what to do today.",
+     s:"Each morning, add three things to My Day. Only three."},
+    {n:"Todoist", u:"https://todoist.com", c:"freemium", needs:["focus"], tasks:["organize"], dev:ALL.concat("web"),
+     w:"A to-do list that understands plain typing like 'essay draft Friday 5pm' and sets the date for you.",
+     s:"Make one project for each class."},
+    {n:"Tiimo", u:"https://www.tiimoapp.com", c:"freemium", needs:["focus","calm"], tasks:["organize"], dev:["ios","android","web"],
+     w:"A visual daily planner with icons, colors, and countdown timers, designed with neurodivergent people.",
+     s:"Build tomorrow's schedule tonight so the morning feels easier."},
+    {n:"LeechBlock NG", u:"https://www.proginosko.com/leechblock/", c:"free", needs:["focus"], tasks:["study","write"], dev:["chromebook","windows","mac"],
+     w:"Blocks distracting websites during the hours you choose.",
+     s:"Block social media from 7 to 9 p.m. on school nights."},
+    {n:"Focus modes (built in)", c:"builtin", needs:["focus","calm"], tasks:["study","organize"], dev:ALL,
+     w:"Silence notifications while you work. Called Focus on iPhone and Mac, Focus sessions on Windows, and Digital Wellbeing on Android.",
+     s:"Make a 'Homework' focus that only lets calls from family through."},
+    {n:"Quizlet", u:"https://quizlet.com", c:"freemium", needs:["focus","reading"], tasks:["study"], dev:ALL.concat("web"),
+     w:"Flashcards and practice games. Every card can be read out loud.",
+     s:"Make a set for one chapter and use the audio button."},
+    {n:"Anki", u:"https://apps.ankiweb.net", c:"free", cn:"Free on computers, Android, and the web. The iPhone app costs about $25.", needs:["focus"], tasks:["study"], dev:["windows","mac","android","web"],
+     w:"Smart flashcards that show you hard cards more often, so you remember longer with less cramming.",
+     s:"Review for 10 minutes a day instead of cramming the night before."},
+    {n:"myNoise", u:"https://mynoise.net", c:"free", needs:["focus","calm"], tasks:["study","write"], dev:["web","ios","android"],
+     w:"Background sounds like rain or a quiet cafe that cover up distracting noise.",
+     s:"Try rain or white noise during homework."},
+
+    // Writing
+    {n:"Voice typing in Google Docs", u:"https://docs.google.com", c:"free", needs:["writing","motor"], tasks:["write","notes"], dev:["chromebook","windows","mac"],
+     w:"Talk, and Google Docs types what you say. Say 'period' or 'new line' to add punctuation.",
+     s:"In a Google Doc, choose Tools, then Voice typing, or press Ctrl + Shift + S."},
+    {n:"Dictate in Microsoft Word", u:"https://www.microsoft.com/microsoft-365/word", c:"free", cn:"Free in Word for the web. Most schools give students Microsoft 365.", needs:["writing","motor"], tasks:["write","notes"], dev:ALL.concat("web"),
+     w:"Speak your essay and Word types it. Works in many languages.",
+     s:"Open Word, click Dictate on the Home tab, and start talking."},
+    {n:"Dictation (built in)", c:"builtin", needs:["writing","motor","communication"], tasks:["write","notes","computer"], dev:ALL,
+     w:"Every device can type what you say, in any app.",
+     s:"Windows: Windows key + H. Mac: press the microphone key or Fn twice. Chromebook: Search + D. Phones: tap the microphone on the keyboard."},
+    {n:"Grammarly (free version)", u:"https://www.grammarly.com", c:"freemium", needs:["writing"], tasks:["write"], dev:ALL.concat("web"),
+     w:"Catches spelling, grammar, and punctuation mistakes as you type.",
+     s:"Use the free version. Check your teacher's rules about AI writing features."},
+    {n:"LanguageTool", u:"https://languagetool.org", c:"freemium", needs:["writing"], tasks:["write"], dev:ALL.concat("web"),
+     w:"A spelling and grammar checker that works in many languages. Helpful if English is your second language too.",
+     s:"Add the browser extension so it checks your writing everywhere."},
+    {n:"Co:Writer", u:"https://www.donjohnston.com", c:"school", cn:"Paid, but many schools provide it.", needs:["writing","motor"], tasks:["write"], dev:["chromebook","windows","mac","ios"],
+     w:"Word prediction that understands creative spelling, so you can get words down even when you can't spell them yet.",
+     s:"Ask your case manager or teacher if your school has it."},
+    {n:"Coggle", u:"https://coggle.it", c:"freemium", needs:["writing","focus"], tasks:["write","organize","study"], dev:["web"],
+     w:"Make colorful mind maps to plan an essay or study a chapter before you start writing.",
+     s:"Put your essay topic in the middle and add one branch for each paragraph."},
+
+    // Math
+    {n:"Desmos", u:"https://www.desmos.com", c:"free", needs:["math","vision"], tasks:["math","study"], dev:ALL.concat("web"),
+     w:"Free graphing and scientific calculators. They work with screen readers and can play graphs as sound.",
+     s:"Use the scientific calculator for homework. Many state tests use Desmos too, so practicing now helps."},
+    {n:"GeoGebra", u:"https://www.geogebra.org", c:"free", needs:["math"], tasks:["math"], dev:ALL.concat("web"),
+     w:"Free graphing, geometry, and 3D math tools you can see and move around.",
+     s:"Try the geometry app to see shapes change as you drag them."},
+    {n:"Photomath", u:"https://photomath.com", c:"freemium", needs:["math"], tasks:["math","study"], dev:["ios","android"],
+     w:"Snap a photo of a math problem and see each step explained.",
+     s:"Try the problem first, then use it to check your steps."},
+    {n:"Khan Academy", u:"https://www.khanacademy.org", c:"free", needs:["math","focus","hearing"], tasks:["math","study","lectures"], dev:ALL.concat("web"),
+     w:"Free lessons and practice for math and other subjects, with captioned videos you can replay as many times as you need.",
+     s:"Search for the exact topic from class and watch one short video."},
+    {n:"ModMath", u:"https://www.modmath.com", c:"free", lv:["hs"], needs:["math","writing","motor"], tasks:["math"], dev:["ios"],
+     w:"An iPad app that lets you set up and solve math problems on a grid without handwriting.",
+     s:"Type your homework problems in and print or email them to your teacher."},
+
+    // Motor
+    {n:"Voice Access (Windows and Android)", c:"builtin", needs:["motor"], tasks:["computer","write"], dev:["windows","android"],
+     w:"Control your whole computer or phone with your voice. Open apps, click, scroll, and type.",
+     s:"Windows 11: Settings, Accessibility, Speech, Voice access. Android: install Voice Access from Google Play."},
+    {n:"Voice Control (Apple)", c:"builtin", needs:["motor"], tasks:["computer","write"], dev:["ios","mac"],
+     w:"Use your iPhone, iPad, or Mac completely by voice.",
+     s:"Settings, then Accessibility, then Voice Control."},
+    {n:"Keyboard and mouse helpers (built in)", c:"builtin", needs:["motor"], tasks:["computer","write"], dev:ALL,
+     w:"Sticky Keys, an on-screen keyboard, slower mouse speed, and bigger pointers. Small changes that cut down on pain and fatigue.",
+     s:"Look under Accessibility, then Keyboard or Mouse, in your device settings."},
+    {n:"Switch Access (built in)", c:"builtin", needs:["motor","communication"], tasks:["computer","talk"], dev:["ios","android","chromebook","mac"],
+     w:"Use your device with one or more switches or buttons instead of touching the screen.",
+     s:"Work with your therapist or AT specialist to pick the right switch."},
+    {n:"Camera Mouse", u:"http://www.cameramouse.org", c:"free", needs:["motor"], tasks:["computer"], dev:["windows"],
+     w:"Move the mouse pointer just by moving your head, using any webcam.",
+     s:"Download it, sit facing your webcam, and click on your nose or forehead to start tracking."},
+    {n:"Talon Voice", u:"https://talonvoice.com", c:"free", lv:["college"], needs:["motor"], tasks:["computer","write"], dev:["windows","mac"],
+     w:"Advanced hands-free computer control by voice, noise, and eye tracking. Popular with students who code.",
+     s:"Expect a learning curve. Start with the community getting-started guide."},
+
+    // Communication
+    {n:"Cboard", u:"https://www.cboard.io", c:"free", needs:["communication"], tasks:["talk"], dev:["web","android","chromebook"],
+     w:"A free picture-board app that speaks for you (AAC). It runs in a web browser.",
+     s:"Open it in your browser and customize the starter board with words you use every day."},
+    {n:"Live Speech (Apple)", c:"builtin", needs:["communication"], tasks:["talk"], dev:["ios","mac"],
+     w:"Type what you want to say and your device speaks it out loud, in person or on calls.",
+     s:"Settings, then Accessibility, then Live Speech. Triple-click the side button to use it."},
+    {n:"Proloquo2Go", u:"https://www.assistiveware.com/products/proloquo2go", c:"school", cn:"Expensive (around $250), but schools, insurance, or state programs often pay for it.", needs:["communication"], tasks:["talk"], dev:["ios"],
+     w:"A full AAC app with symbols, typing, and natural voices.",
+     s:"Ask your speech therapist or AT specialist about an evaluation."},
+
+    // Calm
+    {n:"Finch", u:"https://finchcare.com", c:"freemium", needs:["calm","focus"], tasks:["organize"], dev:["ios","android"],
+     w:"A self-care app where small daily goals, like drinking water or starting homework, help a virtual pet grow.",
+     s:"Set three tiny goals for tomorrow."},
+    {n:"Insight Timer", u:"https://insighttimer.com", c:"freemium", needs:["calm"], tasks:["study"], dev:["web","ios","android"],
+     w:"Thousands of free guided breathing and relaxation tracks, including short ones for test nerves.",
+     s:"Search 'test anxiety' and try a five-minute track before your next quiz."}
+  ];
+
+  /* ---------- Plain-language keywords ---------- */
+  var KEYS = [
+    [/\bread|reading|book|chapter|textbook|dyslex|lose my place|words (jump|move|swim)|slow reader/i, {needs:["reading"], tasks:["read"]}],
+    [/\bsee\b|seeing|blind|vision|visual|blurry|small (text|print)|eye/i, {needs:["vision"]}],
+    [/hear|deaf|captions?|lecture|listen|processing/i, {needs:["hearing"], tasks:["lectures"]}],
+    [/focus|distract|adhd|attention|procrastinat|forget|remember|organi[sz]|due|deadline|late|time management|get started|overwhelm(ed)? by (homework|work)/i, {needs:["focus"], tasks:["organize"]}],
+    [/writ|spell|essay|paper|grammar|handwrit|dysgraph|sentences?/i, {needs:["writing"], tasks:["write"]}],
+    [/math|number|equation|algebra|calcul|geometry|fraction|dyscalc/i, {needs:["math"], tasks:["math"]}],
+    [/typ(e|ing)|mouse|hands?|fingers?|keyboard|pain|tired|fatigue|wheelchair|cerebral|motor|grip|pencil/i, {needs:["motor"], tasks:["computer"]}],
+    [/talk|speak|speech|nonverbal|non-verbal|communicat|words out|stutter|social|aac/i, {needs:["communication"], tasks:["talk"]}],
+    [/anx|stress|panic|nervous|loud|noise|sensory|calm|overwhelm|worried|autis/i, {needs:["calm"]}],
+    [/notes?\b|note-taking|note taking/i, {tasks:["notes"]}],
+    [/test|exam|quiz|study|studying|memori/i, {tasks:["study"]}],
+    [/video|online class|zoom|youtube/i, {tasks:["lectures"]}]
+  ];
+
+  /* ---------- State ---------- */
+  var state = { level: null, needs: [], tasks: [], dev: [], budget: "free" };
+  var saved = loadSaved();
+  var current = 0;
+
+  function loadSaved() { try { return JSON.parse(localStorage.getItem("atf_saved") || "[]"); } catch (e) { return []; } }
+  function storeSaved() { try { localStorage.setItem("atf_saved", JSON.stringify(saved)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Build chips ---------- */
+  function makeChip(value, title, sub, pressed) {
+    return '<button class="chip" data-v="' + value + '" aria-pressed="' + (pressed ? "true" : "false") + '"><strong>' + esc(title) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
+  }
+  $("needChips").innerHTML = Object.keys(NEEDS).map(function (k) { return makeChip(k, NEEDS[k][0], NEEDS[k][1]); }).join("");
+  $("taskChips").innerHTML = Object.keys(TASKS).map(function (k) { return makeChip(k, TASKS[k]); }).join("");
+  $("devChips").innerHTML = Object.keys(DEVICES).map(function (k) { return makeChip(k, DEVICES[k]); }).join("");
+  $("dxChips").innerHTML = Object.keys(DX).map(function (k) { return '<button class="chip" data-dx="' + esc(k) + '" aria-pressed="false"><strong>' + esc(k) + '</strong></button>'; }).join("") +
+    '<button class="chip" data-dx="other" aria-pressed="false"><strong>Something else</strong><small>Pick what feels hard above</small></button>';
+
+  function syncGroup(group) {
+    var box = document.querySelector('[data-group="' + group + '"]');
+    var val = state[group];
+    Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (b) {
+      var on = Array.isArray(val) ? val.indexOf(b.dataset.v) > -1 : val === b.dataset.v;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip) return;
+    if (chip.dataset.dx) {
+      var on = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on && DX[chip.dataset.dx]) {
+        DX[chip.dataset.dx].forEach(function (n) { if (state.needs.indexOf(n) < 0) state.needs.push(n); });
+        syncGroup("needs");
+      }
+      return;
+    }
+    var box = chip.closest("[data-group]");
+    if (!box) return;
+    var g = box.dataset.group;
+    if (box.dataset.single) { state[g] = chip.dataset.v; }
+    else {
+      var i = state[g].indexOf(chip.dataset.v);
+      if (i > -1) state[g].splice(i, 1); else state[g].push(chip.dataset.v);
+    }
+    syncGroup(g);
+  });
+
+  /* ---------- Free text ---------- */
+  var heardNeeds = [], heardTasks = [];
+  function parseText() {
+    var txt = $("freeText").value;
+    heardNeeds = []; heardTasks = [];
+    if (!txt.trim()) { $("heard").textContent = ""; return; }
+    KEYS.forEach(function (k) {
+      if (k[0].test(txt)) {
+        (k[1].needs || []).forEach(function (n) { if (heardNeeds.indexOf(n) < 0) heardNeeds.push(n); });
+        (k[1].tasks || []).forEach(function (t) { if (heardTasks.indexOf(t) < 0) heardTasks.push(t); });
+      }
+    });
+    if (heardNeeds.length || heardTasks.length) {
+      var words = heardNeeds.map(function (n) { return NEEDS[n][0].toLowerCase(); });
+      $("heard").textContent = "Got it. I'll include: " + words.concat(heardTasks.map(function (t) { return TASKS[t].toLowerCase(); })).join(", ") + ".";
+    } else {
+      $("heard").textContent = "I didn't catch specific key words, so try picking from the list above too.";
+    }
+  }
+  var tTimer;
+  $("freeText").addEventListener("input", function () { clearTimeout(tTimer); tTimer = setTimeout(parseText, 500); });
+
+  /* ---------- Steps ---------- */
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  function go(n, quiet) {
+    stopSpeaking();
+    if (current === 1) {
+      parseText();
+      heardNeeds.forEach(function (x) { if (state.needs.indexOf(x) < 0) state.needs.push(x); });
+      heardTasks.forEach(function (x) { if (state.tasks.indexOf(x) < 0) state.tasks.push(x); });
+      syncGroup("needs"); syncGroup("tasks");
+    }
+    current = n;
+    steps.forEach(function (s, i) { s.hidden = i !== n; });
+    Array.prototype.forEach.call($("progress").children, function (li, i) {
+      li.className = i < n ? "done" : (i === n ? "now" : "");
+      if (i === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+    if (n === 4) render();
+    if (quiet) return;
+    steps[n].querySelector("h2").focus();
+    window.scrollTo({ top: steps[n].offsetTop - 20, behavior: "smooth" });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-next]")) go(current + 1);
+    if (e.target.closest("[data-back]")) go(current - 1);
+  });
+
+  /* ---------- Matching ---------- */
+  function overlap(a, b) { return a.filter(function (x) { return b.indexOf(x) > -1; }).length; }
+  function fitsDevice(t) {
+    if (!state.dev.length) return true;
+    if (t.dev.indexOf("web") > -1) return true;
+    return overlap(t.dev, state.dev) > 0;
+  }
+  function fitsBudget(t) { return state.budget === "low" ? true : t.c !== "low"; }
+  function fitsLevel(t) { return !t.lv || !state.level || t.lv.indexOf(state.level) > -1; }
+
+  function scoreTool(t) {
+    var nm = overlap(t.needs, state.needs), tm = overlap(t.tasks, state.tasks);
+    if (state.needs.length && !nm) return 0;
+    if (!state.needs.length && !tm) return 0;
+    var s = nm * 3 + tm * 2;
+    if (state.dev.length && overlap(t.dev, state.dev)) s += 1;
+    if (t.c === "builtin" || t.c === "free") s += 0.3;
+    return s;
+  }
+
+  function costBadge(t) { return '<span class="badge b-' + t.c + '">' + COST[t.c] + '</span>'; }
+  function devText(t) {
+    var list = t.dev.filter(function (d) { return d !== "web"; }).map(function (d) { return DEVICES[d]; });
+    if (t.dev.indexOf("web") > -1) list.unshift("Any web browser");
+    if (overlap(t.dev, ALL) === ALL.length) return "All devices";
+    return list.join(", ");
+  }
+  function card(t, top) {
+    var isSaved = saved.indexOf(t.n) > -1;
+    return '<article class="tool' + (top ? " top" : "") + '">' +
+      '<div class="badges">' + costBadge(t) + (top ? '<span class="badge b-free">Start here</span>' : '') + '</div>' +
+      '<h4>' + esc(t.n) + '</h4>' +
+      '<p>' + esc(t.w) + '</p>' +
+      (t.cn ? '<p class="costnote">' + esc(t.cn) + '</p>' : '') +
+      '<p class="how"><b>Try this:</b> ' + esc(t.s) + '</p>' +
+      '<p class="how"><b>Works on:</b> ' + esc(devText(t)) + '</p>' +
+      '<div class="row">' +
+        (t.u ? '<a class="go" href="' + esc(t.u) + '" target="_blank" rel="noopener">Open website<span class="sr"> for ' + esc(t.n) + ' (opens in a new tab)</span></a>' : '<span class="how">Find it in your device settings</span>') +
+        '<button class="save" data-save="' + esc(t.n) + '" aria-pressed="' + isSaved + '">' + (isSaved ? "Saved" : "Save to my list") + '</button>' +
+      '</div></article>';
+  }
+
+  var lastMatches = [];
+  var onlySaved = false;
+  function render() {
+    var pool = TOOLS.filter(function (t) { return fitsDevice(t) && fitsBudget(t) && fitsLevel(t); });
+    var matches;
+    if (!state.needs.length && !state.tasks.length) {
+      matches = pool.filter(function (t) { return t.c === "builtin" || t.c === "free"; }).slice(0, 12);
+    } else {
+      matches = pool.map(function (t) { return { t: t, s: scoreTool(t) }; })
+        .filter(function (x) { return x.s > 0; })
+        .sort(function (a, b) { return b.s - a.s; })
+        .map(function (x) { return x.t; });
+    }
+    lastMatches = matches;
+
+    // Summary
+    var parts = [];
+    if (state.level) parts.push("<b>Level:</b> " + (state.level === "hs" ? "High school" : "College"));
+    parts.push("<b>Areas:</b> " + (state.needs.length ? state.needs.map(function (n) { return NEEDS[n][0]; }).join(", ") : "Not picked"));
+    if (state.tasks.length) parts.push("<b>Tasks:</b> " + state.tasks.map(function (t) { return TASKS[t]; }).join(", "));
+    parts.push("<b>Devices:</b> " + (state.dev.length ? state.dev.map(function (d) { return DEVICES[d]; }).join(", ") : "Any"));
+    parts.push("<b>Budget:</b> " + (state.budget === "low" ? "Free or low cost" : "Free only"));
+    $("summary").innerHTML = parts.join(" &nbsp;&middot;&nbsp; ") + ' &nbsp; <button class="btn small ghost" id="editBtn" style="margin-left:.3rem">Change answers</button>';
+    $("editBtn").onclick = function () { go(1); };
+
+    var html = "";
+    var list = onlySaved ? TOOLS.filter(function (t) { return saved.indexOf(t.n) > -1; }) : matches;
+    if (onlySaved) {
+      html += list.length ? '<h3>My saved tools</h3><div class="grid">' + list.map(function (t) { return card(t, false); }).join("") + '</div>'
+                          : '<p class="empty">You haven\'t saved any tools yet. Tap "Save to my list" on any tool.</p>';
+    } else if (!list.length) {
+      html = '<p class="empty">Nothing matched all your answers. Try picking more devices or choosing "Free or low cost."</p>';
+    } else {
+      if (!state.needs.length && !state.tasks.length) {
+        html += '<h3>Free tools almost every student can use</h3><div class="grid">' + list.map(function (t) { return card(t, false); }).join("") + '</div>';
+      } else {
+        var top = list.slice(0, 3), rest = list.slice(3);
+        html += '<h3>Start here</h3><div class="grid">' + top.map(function (t) { return card(t, true); }).join("") + '</div>';
+        if (rest.length) {
+          var groups = {};
+          rest.forEach(function (t) {
+            var key = t.needs.filter(function (n) { return state.needs.indexOf(n) > -1; })[0] || t.needs[0];
+            (groups[key] = groups[key] || []).push(t);
+          });
+          var order = state.needs.concat(Object.keys(NEEDS).filter(function (k) { return state.needs.indexOf(k) < 0; }));
+          order.forEach(function (k) {
+            if (groups[k]) html += '<h3>More for ' + esc(NEEDS[k][0].toLowerCase()) + '</h3><div class="grid">' + groups[k].map(function (t) { return card(t, false); }).join("") + '</div>';
+          });
+        }
+      }
+    }
+    $("results").innerHTML = html;
+    $("liveCount").textContent = (onlySaved ? list.length + " saved tools shown." : list.length + " tools found.");
+    renderHelp();
+  }
+
+  function renderHelp() {
+    var h = '<h3>Who can help you get more</h3><ul>';
+    if (state.level === "college") {
+      h += '<li><b>Your disability services office.</b> They set up accommodations like extended test time, note-takers, captioning, and recorded lectures. Many also lend software or devices for free.</li>' +
+           '<li><b>Bookshare</b> is free for qualifying college students too. Disability services can confirm your eligibility.</li>' +
+           '<li><b>Vocational Rehabilitation (VR).</b> Your state VR agency may pay for assistive technology you need for school and work. Search "[your state] vocational rehabilitation."</li>' +
+           '<li><b>Student discounts.</b> Many paid tools have student pricing. Always ask before paying full price.</li>';
+    } else {
+      h += '<li><b>Your IEP or 504 team.</b> If you have a plan, assistive technology can be written into it, and the school provides it. Ask your case manager or counselor.</li>' +
+           '<li><b>Ask what your school already pays for.</b> Schools often have Read&amp;Write, Learning Ally, Bookshare, or Co:Writer licenses that students never hear about.</li>' +
+           '<li><b>Your school\'s AT specialist</b> or speech, occupational, or vision therapist can help you test tools before you commit.</li>' +
+           '<li><b>Planning for college?</b> Ask about transition services so your tools come with you.</li>';
+    }
+    h += '<li><b>Your state AT program</b> lends devices for free so you can try before you buy. Find yours at <a href="https://www.at3center.net" target="_blank" rel="noopener">AT3 Center</a>.</li>' +
+         '<li><b>Your public library</b> offers free audiobooks, e-books, and often free tech help.</li></ul>';
+    if (state.needs.indexOf("calm") > -1) {
+      h += '<p class="crisis">If stress ever feels like too much, talk to a counselor or trusted adult. If you\'re in crisis in the U.S., call or text <b>988</b> any time.</p>';
+    }
+    $("help").innerHTML = h;
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-save]");
+    if (!b) return;
+    var name = b.dataset.save, i = saved.indexOf(name);
+    if (i > -1) saved.splice(i, 1); else saved.push(name);
+    storeSaved();
+    var on = saved.indexOf(name) > -1;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-save]'), function (x) {
+      if (x.dataset.save === name) { x.setAttribute("aria-pressed", on); x.textContent = on ? "Saved" : "Save to my list"; }
+    });
+    if (onlySaved) render();
+  });
+
+  $("showSaved").onclick = function () {
+    onlySaved = !onlySaved;
+    this.setAttribute("aria-pressed", onlySaved);
+    this.textContent = onlySaved ? "Show all my matches" : "Show only my saved tools";
+    render();
+  };
+  $("printBtn").onclick = function () { window.print(); };
+  $("restart").onclick = function () {
+    state = { level: null, needs: [], tasks: [], dev: [], budget: "free" };
+    ["level", "needs", "tasks", "dev", "budget"].forEach(syncGroup);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dx]"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    $("freeText").value = ""; $("heard").textContent = "";
+    onlySaved = false; $("showSaved").setAttribute("aria-pressed", "false"); $("showSaved").textContent = "Show only my saved tools";
+    go(0);
+  };
+
+  /* ---------- Speech ---------- */
+  var synth = window.speechSynthesis;
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    $("speakBtn").setAttribute("aria-pressed", "false"); $("speakBtn").textContent = "Read this to me";
+    $("readResults").textContent = "Read my results aloud";
+  }
+  function speak(text, btn, label) {
+    if (!synth) { alertLike("Your browser can't read aloud. Try Chrome, Edge, or Safari."); return; }
+    if (synth.speaking) { stopSpeaking(); return; }
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.95;
+    u.onend = stopSpeaking;
+    btn.textContent = "Stop reading";
+    if (btn === $("speakBtn")) btn.setAttribute("aria-pressed", "true");
+    synth.speak(u);
+  }
+  function alertLike(msg) { $("liveCount").textContent = msg; }
+  $("speakBtn").onclick = function () {
+    var s = steps[current];
+    var text = s.querySelector("h2").textContent + ". " + s.querySelector(".guide p").textContent + " ";
+    Array.prototype.forEach.call(s.querySelectorAll("legend, .chip strong"), function (el) { text += el.textContent + ". "; });
+    speak(text, this);
+  };
+  $("readResults").onclick = function () {
+    var list = onlySaved ? TOOLS.filter(function (t) { return saved.indexOf(t.n) > -1; }) : lastMatches.slice(0, 6);
+    if (!list.length) return;
+    var text = "Here are your top tools. ";
+    list.forEach(function (t, i) { text += (i + 1) + ". " + t.n + ". " + COST[t.c] + ". " + t.w + " Try this: " + t.s + " "; });
+    speak(text, this);
+  };
+
+  /* ---------- Display settings ---------- */
+  function pref(key, fallback) { try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; } }
+  function setPref(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
+  var size = parseInt(pref("atf_size", "0"), 10) || 0;
+  function applySize() {
+    document.body.classList.remove("size1", "size2");
+    if (size) document.body.classList.add("size" + size);
+    $("sizeBtn").setAttribute("aria-pressed", size ? "true" : "false");
+    $("sizeBtn").textContent = size === 0 ? "Bigger text" : (size === 1 ? "Even bigger" : "Normal text");
+  }
+  $("sizeBtn").onclick = function () { size = (size + 1) % 3; setPref("atf_size", size); applySize(); };
+  function toggle(btn, cls, key) {
+    var on = pref(key, "0") === "1";
+    document.body.classList.toggle(cls, on); btn.setAttribute("aria-pressed", on);
+    btn.onclick = function () { on = !on; document.body.classList.toggle(cls, on); btn.setAttribute("aria-pressed", on); setPref(key, on ? "1" : "0"); };
+  }
+  applySize();
+  toggle($("hcBtn"), "hc", "atf_hc");
+  toggle($("fontBtn"), "plainfont", "atf_font");
+
+  go(0, true);
+})();
+</script>
+</body>
+</html>
