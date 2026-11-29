@@ -145,6 +145,8 @@
   .b-free, .b-builtin { color: var(--accent); }
   .b-freemium { color: #8a5a00; }
   .b-low { color: var(--berry); }
+  .b-ai { color: #6b3fa0; }
+  body.hc .b-ai { color: var(--berry); }
   .b-school { color: #3b4fa8; }
   body.hc .b-freemium, body.hc .b-school { color: var(--sun); }
   .costnote { font-size: .78rem; color: var(--muted); font-style: italic; }
@@ -472,7 +474,7 @@
     hearing:       ["Hearing teachers or videos", "Deaf, hard of hearing, or trouble processing speech"],
     focus:         ["Focus and staying organized", "Getting started, remembering, managing time"],
     writing:       ["Writing and spelling", "Getting ideas down, spelling, or handwriting"],
-    math:          ["Math and numbers", "Calculations, number sense, lining up problems"],
+    math:          ["Math and numbers", "Number sense, word problems, steps, or lining up work"],
     motor:         ["Typing or using a mouse", "Pain, fatigue, or limited hand movement"],
     communication: ["Speaking or communicating", "Getting words out or reading social cues"],
     calm:          ["Stress or sensory overload", "Anxiety, noise, or feeling overwhelmed"]
@@ -684,6 +686,28 @@
      w:"An iPad app that lets you set up and solve math problems on a grid without handwriting.",
      s:"Type your homework problems in and print or email them to your teacher."},
 
+    // AI study helpers
+    {n:"Gemini with Guided Learning", ai:true, u:"https://gemini.google.com", c:"free", cn:"Free. Many schools turn on Gemini for student Google accounts. Use the AI tool your school approves.", needs:["math","reading","focus","writing"], tasks:["math","study","read"], dev:ALL.concat("web"),
+     w:"An AI tutor mode that breaks problems into steps and checks your understanding as you go, instead of just giving the answer. Great for math.",
+     s:"Open Gemini, choose Guided Learning from the tools menu, then type or snap a photo of your problem."},
+    {n:"Gemini Notebook (formerly NotebookLM)", ai:true, u:"https://notebooklm.google.com", c:"free", cn:"Free, and included in Google Workspace for Education. Use the AI tool your school approves.", needs:["reading","math","focus","hearing"], tasks:["read","study","math"], dev:ALL.concat("web"),
+     w:"Upload your notes, textbook pages, or slides. It answers questions using only your materials and can turn them into a podcast-style audio summary, flashcards, or a study guide.",
+     s:"Make a notebook for one class, add your notes, and press Audio Overview to listen to it."},
+    {n:"Perplexity Study Mode", ai:true, u:"https://www.perplexity.ai", c:"freemium", cn:"Ages 13+. Under 18 needs a parent's permission.", needs:["math","reading","focus"], tasks:["math","study"], dev:ALL.concat("web"),
+     w:"Snap a photo of a problem and it walks you through the logic one step at a time. You can say 'assume I'm in Algebra 1' so it explains at your level.",
+     s:"Upload a photo of the problem and type: Tutor me on this, don't solve it for me."},
+    {n:"ChatGPT Study Mode", ai:true, u:"https://chatgpt.com", c:"freemium", cn:"Ages 13+. Teens get ChatGPT for Teens with extra protections.", needs:["math","reading","writing","focus"], tasks:["math","study","write"], dev:ALL.concat("web"),
+     w:"A tutoring mode that asks you questions and gives hints so you work the problem out yourself.",
+     s:"Turn on Study mode, paste your problem, and ask it to go one step at a time."},
+
+    // Number sense and dyscalculia
+    {n:"Math Learning Center virtual manipulatives", u:"https://www.mathlearningcenter.org/apps", c:"free", needs:["math"], tasks:["math","study"], dev:ALL.concat("web"),
+     w:"Free online number lines, fraction bars, base-ten blocks, and more. Seeing and moving numbers makes them make sense.",
+     s:"Open Number Line or Fractions and build the problem before you solve it."},
+    {n:"Polypad", u:"https://polypad.amplify.com", c:"free", needs:["math"], tasks:["math","study"], dev:ALL.concat("web"),
+     w:"A free digital math playground with number tiles, fraction bars, algebra tiles, and graph paper for lining up work.",
+     s:"Use the grid to line up your numbers so place value stays straight."},
+
     // Motor
     {n:"Voice Access (Windows and Android)", c:"builtin", needs:["motor"], tasks:["computer","write"], dev:["windows","android"],
      w:"Control your whole computer or phone with your voice. Open apps, click, scroll, and type.",
@@ -857,6 +881,7 @@
     var s = nm * 3 + tm * 2;
     if (state.dev.length && overlap(t.dev, state.dev)) s += 1;
     if (t.c === "builtin" || t.c === "free") s += 0.3;
+    if (t.ai && state.needs.indexOf("math") > -1 && t.needs.indexOf("math") > -1) s += 1.5;
     return s;
   }
 
@@ -870,12 +895,13 @@
   function card(t, top) {
     var isSaved = saved.indexOf(t.n) > -1;
     return '<article class="tool' + (top ? " top" : "") + '">' +
-      '<div class="badges">' + costBadge(t) + (top ? '<span class="badge b-free">Start here</span>' : '') + '</div>' +
+      '<div class="badges">' + costBadge(t) + (t.ai ? '<span class="badge b-ai">AI study helper</span>' : '') + (top ? '<span class="badge b-free">Start here</span>' : '') + '</div>' +
       '<h4>' + esc(t.n) + '</h4>' +
       '<p>' + esc(t.w) + '</p>' +
       (t.cn ? '<p class="costnote">' + esc(t.cn) + '</p>' : '') +
       '<p class="how"><b>Try this:</b> ' + esc(t.s) + '</p>' +
       '<p class="how"><b>Works on:</b> ' + esc(devText(t)) + '</p>' +
+      (t.ai && t.needs.indexOf("math") > -1 ? '<p class="how"><b>Smart habit:</b> AI can make math mistakes. Check your final answer with Desmos or your teacher.</p>' : '') +
       '<div class="row">' +
         (t.u ? '<a class="go" href="' + esc(t.u) + '" target="_blank" rel="noopener">Open website<span class="sr"> for ' + esc(t.n) + ' (opens in a new tab)</span></a>' : '<span class="how">Find it in your device settings</span>') +
         '<button class="save" data-save="' + esc(t.n) + '" aria-pressed="' + isSaved + '">' + (isSaved ? "Saved" : "Save to my list") + '</button>' +
@@ -1002,8 +1028,11 @@
     {need:"focus", t:"Plan my homework night", p:"Tonight I have: [list your homework]. I have [number] hours. Make me a plan with short work blocks, 5-minute breaks, and the hardest thing first when my energy is highest.", why:"A plan takes the guessing out of where to start."},
     {need:"writing", t:"Organize my ideas", p:"Here's my brain dump for an essay about [topic]. Help me sort my ideas into an outline with an intro, 3 main points, and a conclusion. Don't write the essay for me, just organize my ideas.\n\n[paste your notes or ideas]", why:"The ideas stay yours. AI just helps you sort them."},
     {need:"writing", t:"Get feedback on my draft", p:"Read my draft and give me feedback like a kind teacher. Tell me 2 things that work well and 3 things to fix, like spelling, unclear sentences, or missing evidence. Don't rewrite it for me.\n\n[paste your draft]", why:"Feedback, not a rewrite, keeps it your work."},
-    {need:"math", t:"Coach me through a problem", p:"Don't give me the answer. Walk me through this problem one step at a time. After each step, wait for me to try the next part before you go on.\n\n[type the math problem]", why:"This works like a patient tutor who never gets tired."},
-    {need:"math", t:"Explain it a different way", p:"I don't understand [math topic, like slope or fractions]. Explain it using a real-life example, then give me 3 practice problems that start easy and get harder. Check my answers when I send them.", why:"Sometimes a new example is all it takes."},
+    {need:"math", t:"Tutor me with a photo", p:"[Attach a photo of the problem.] Tutor me on this problem, but don't solve it for me. I'm in [grade or class]. Go one step at a time and wait for me to try each step before you go on.", why:"Works best in Gemini Guided Learning, Perplexity Study Mode, or ChatGPT Study mode."},
+    {need:"math", t:"Untangle a word problem", p:"Help me understand this word problem without solving it. Tell me: 1) what the question is asking, 2) which numbers matter and which don't, and 3) what kind of math I'll need. Use simple words.\n\n[paste the word problem]", why:"Word problems are often the hardest part. Sorting them out first makes the math doable."},
+    {need:"math", t:"Show me with a picture", p:"I don't understand [math idea, like fractions or negative numbers]. Explain it using a picture, a number line, or a real-life example like money or pizza. Then give me 3 practice problems that start easy.", why:"Seeing numbers helps them make sense. Try it with the virtual manipulatives too."},
+    {need:"math", t:"Find my mistake", p:"Here's my work on this problem. Don't redo it for me. Find the first step where I made a mistake, explain what went wrong, and let me fix it myself.\n\n[paste or photo your work]", why:"Finding your own mistake teaches more than seeing the right answer."},
+    {need:"math", t:"Make a step checklist", p:"Make me a short step-by-step checklist I can follow every time I solve [type of problem, like two-step equations or long division]. Number the steps and keep each one under 10 words.", why:"A checklist means you don't have to hold every step in your head."},
     {need:"motor", t:"Write by talking", p:"I'm going to talk out my answer instead of typing it. Clean up my words into complete sentences, fix punctuation, but keep my ideas and my voice.\n\n[paste what you dictated]", why:"Pair this with voice typing so you type less."},
     {need:"motor", t:"Shortcuts that save effort", p:"I use a [Chromebook, Windows laptop, Mac, iPad] and typing or using a mouse is tiring for me. Teach me the 10 most useful keyboard shortcuts and accessibility settings for schoolwork.", why:"Small shortcuts add up to a lot less strain."},
     {need:"communication", t:"Ask my teacher for help", p:"Help me write a short, polite email to my teacher asking for [extra time, a copy of the notes, a different seat, etc.]. I have this accommodation: [your accommodation, if you have one]. Keep it friendly and under 100 words.", why:"Speaking up for yourself is a skill. AI can help with the words."},
