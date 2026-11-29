@@ -1,8 +1,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
-.atc{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#13303a;background:#fbf7f0;line-height:1.55;width:100vw;position:relative;left:50%;margin-left:-50vw;text-align:left}
+.atc{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#13303a;background:#fbf7f0;line-height:1.55;width:100%;text-align:left}
+section.page-section:has(.atc) .content-wrapper{padding:0 !important;max-width:none !important}
+.fluid-engine:has(.atc){display:block !important}
+.fe-block:has(.atc){width:100% !important}
+section.page-section:has(.atc) .section-background{background:#fbf7f0 !important}
 .atc *{box-sizing:border-box}
+.atc img{height:auto !important;max-width:100%}
 .atc h1,.atc h2,.atc h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:0;text-transform:none;color:inherit}
 .atc h1{margin:0 0 22px;font-size:60px;line-height:1.05}
 .atc h2{margin:0 0 18px;font-size:42px;line-height:1.1}
@@ -39,6 +44,9 @@
 .atc .founder img{flex:0 1 340px;min-width:0;width:340px;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:24px;box-shadow:12px 12px 0 #f2b33d;display:block}
 .atc .cta{background:#13303a;color:#fff}
 .atc .cta .wrap{padding:80px 32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.atc .foot{background:#0b2029;color:#b8cfca}
+.atc .foot .wrap{padding:48px 32px;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;font-size:16px}
+.atc .foot a{color:#fff;font-weight:400}
 @media (max-width:767px){
 .atc h1{font-size:40px}.atc h2{font-size:32px}
 .atc .wrap{padding:64px 20px}.atc .hero .wrap{padding:56px 20px 64px}.atc .cta .wrap{padding:56px 20px}
@@ -143,5 +151,22 @@
 <a class="btn btn-gold" href="/contact">Request a session</a>
 </div>
 </section>
+
+<footer class="foot">
+<div class="wrap">
+<div style="flex:1 1 300px;min-width:0">
+<p style="margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:20px;color:#fff">The Assistive Technology Classroom</p>
+<p>Free tools and training that help every learner thrive.</p>
+</div>
+<nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-start">
+<a href="https://drhabersham.github.io/at-tool-finder/">Find Your Tools</a>
+<a href="https://drhabersham.github.io/at-tool-finder/teachers.html">For Teachers</a>
+<a href="https://drhabersham.github.io/at-tool-finder/presentations/">Presentations</a>
+<a href="/contact">Contact</a>
+<a href="https://www.linkedin.com/in/drsherida">LinkedIn</a>
+</nav>
+<p style="flex-basis:100%;font-size:14px">© 2026 Sherida Habersham &amp; Associates, LLC. Privacy: this site never asks for disability or health information.</p>
+</div>
+</footer>
 
 </div>
