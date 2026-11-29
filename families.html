@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Guide | AT Tool Finder</title>
+<meta name="description" content="Free assistive technology already on your family's devices, how to ask the school for more support through an IEP or 504 plan, and safe ways to use AI at home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f0; --surface: #ffffff; --ink: #1f2a2e; --muted: #4f5d62; --line: #e3dccf;
+    --accent: #0f6b5c; --accent-ink: #ffffff; --accent-soft: #e2f1ed; --sun: #f2b33d; --sun-soft: #fdf0d3;
+    --focus: #1a4fd6; --radius: 14px; --base: 18px;
+    --body-font: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+    --head-font: "Fraunces", Georgia, serif;
+  }
+  body.hc { --bg:#000; --surface:#0b0b0b; --ink:#fff; --muted:#e8e8e8; --line:#fff; --accent:#ffe14d; --accent-ink:#000; --accent-soft:#222200; --sun:#ffe14d; --sun-soft:#1a1a00; --focus:#00e5ff; }
+  body.size1 { --base: 21px; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { font-size: var(--base); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body-font); line-height: 1.55; overflow-x: clip; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--bg); padding: .5rem 1rem; }
+  .skip:focus { left: 1rem; top: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.1rem; }
+  .settings { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .settings .wrap { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; padding-top: .45rem; padding-bottom: .45rem; font-size: .8rem; }
+  .sbtn { font: inherit; font-size: .8rem; background: transparent; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: .25rem .75rem; cursor: pointer; }
+  .sbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  header { padding: 2.2rem 0 1rem; }
+  .eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-family: var(--head-font); font-size: 2.1rem; line-height: 1.15; margin: 0 0 .6rem; }
+  h2 { font-family: var(--head-font); font-size: 1.45rem; margin: 0 0 .5rem; }
+  h3 { font-size: 1.02rem; margin: 0 0 .3rem; }
+  .lede { color: var(--muted); font-size: 1.05rem; max-width: 42rem; margin: 0; }
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  .jump a { display: inline-block; font-size: .82rem; font-weight: 700; padding: .35rem .8rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); }
+  section { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.4rem; margin-top: 1.2rem; scroll-margin-top: 1rem; }
+  section > p.sub { color: var(--muted); margin: -.2rem 0 1rem; font-size: .92rem; }
+  .script { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .script li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .8rem; align-items: start; }
+  .time { font-family: var(--head-font); font-size: 1.3rem; color: var(--accent); line-height: 1.2; }
+  .say { background: var(--bg); border-left: 4px solid var(--sun); border-radius: 0 8px 8px 0; padding: .5rem .8rem; font-size: .9rem; margin: .3rem 0 0; }
+  .share { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.3rem; align-items: start; }
+  .share img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+  .share ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+  .share li { margin-bottom: .4rem; }
+  .linkbox { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: .8rem; }
+  .linkbox code { background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; padding: .35rem .6rem; font-size: .85rem; overflow-wrap: anywhere; }
+  .btn { font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; border-radius: 999px; padding: .4rem 1rem; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); text-decoration: none; display: inline-block; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem .6rem; border-bottom: 1.5px solid var(--line); }
+  th { font-size: .8rem; color: var(--muted); }
+  td:first-child { font-weight: 700; }
+  .note { font-size: .85rem; background: var(--sun-soft); border-radius: 10px; padding: .7rem .9rem; margin-top: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .9rem; }
+  .card { border: 1.5px solid var(--line); border-radius: 12px; padding: .9rem 1rem; background: var(--surface); display: flex; flex-direction: column; gap: .5rem; }
+  .card p { margin: 0; font-size: .88rem; }
+  .card blockquote { margin: 0; padding: .6rem .8rem; background: var(--bg); border-left: 4px solid var(--sun); border-radius: 0 8px 8px 0; font-size: .86rem; white-space: pre-wrap; }
+  .card .row { margin-top: auto; }
+  .tag { font-size: .7rem; font-weight: 700; color: var(--accent); }
+  .facts { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+  .facts li { margin-bottom: .45rem; }
+  footer { padding: 1.6rem 0 2.6rem; font-size: .8rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.7rem; }
+    section { padding: 1.2rem 1rem; }
+    .share { grid-template-columns: 1fr; }
+    .share img { max-width: 12rem; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { padding: .6rem 0; border-bottom: 1.5px solid var(--line); }
+    td { border: 0; padding: .15rem 0; }
+    td::before { content: attr(data-l) ": "; font-weight: 700; color: var(--muted); font-size: .78rem; }
+    td:first-child::before { content: ""; }
+    .script li { grid-template-columns: 1fr; gap: .2rem; }
+  }
+  @media print {
+    .settings, .jump, .btn, .skip { display: none !important; }
+    body { background: #fff; }
+    section { border: 0; padding: 0; margin-top: 1.4rem; break-inside: avoid-page; }
+  }
+  .hero-img { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1.5px solid var(--line); margin-top: 1.4rem; }
+  .devices { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .9rem; }
+  .device { border: 1.5px solid var(--line); border-radius: 12px; padding: .9rem 1rem; }
+  .device h3 { font-family: var(--head-font); font-size: 1.1rem; margin-bottom: .5rem; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .checks label { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: .5rem; align-items: start; font-size: .88rem; cursor: pointer; }
+  .checks input { width: 1.15rem; height: 1.15rem; margin: .15rem 0 0; accent-color: var(--accent); }
+  .checks b { display: block; }
+  .checks span.how { color: var(--muted); font-size: .82rem; }
+  .progress { font-size: .85rem; font-weight: 700; color: var(--accent); margin: .2rem 0 1rem; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+  .steps > li { counter-increment: s; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .8rem; align-items: start; }
+  .steps > li::before { content: counter(s); font-family: var(--head-font); font-size: 1.3rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; }
+  .steps p { margin: 0; font-size: .92rem; }
+  .letter { margin: .3rem 0 .7rem; padding: .9rem 1rem; background: var(--bg); border-left: 4px solid var(--sun); border-radius: 0 8px 8px 0; font-size: .88rem; white-space: pre-wrap; }
+  .qs { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
+  .qs li { margin-bottom: .5rem; }
+  .res { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .res li { font-size: .92rem; }
+  @media (max-width: 640px) { .steps > li { grid-template-columns: 2.2rem minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the family guide</a>
+<div class="settings" role="region" aria-label="Page settings">
+  <div class="wrap">
+    <a href="./">&larr; Back to the AT Tool Finder</a>
+    <span>
+      <button class="sbtn" id="sizeBtn" aria-pressed="false">Bigger text</button>
+      <button class="sbtn" id="hcBtn" aria-pressed="false">High contrast</button>
+      <button class="sbtn" id="printBtn">Print this guide</button>
+    </span>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Family guide</p>
+    <h1>Help your child find the tools that work for them</h1>
+    <p class="lede">Many helpful tools are already free on the devices your family owns. This guide shows you where to find them, how to ask the school for more support, and how to use AI at home in a safe, helpful way. You don't need to be a tech expert, and your child doesn't need a diagnosis to try any of these.</p>
+    <ul class="jump" aria-label="On this page">
+      <li><a href="#devices">Free tools on your devices</a></li>
+      <li><a href="#school">Ask the school</a></li>
+      <li><a href="#questions">Questions for the meeting</a></li>
+      <li><a href="#ai">AI at home</a></li>
+      <li><a href="#help">Free help near you</a></li>
+    </ul>
+    <img class="hero-img" src="assets/families-illustration.jpg" alt="Illustration of four students of different ages at a shared desk: a young child with a tablet, a student with headphones reading with a reading ruler, a student using a laptop, and a college student in a wheelchair with a hearing aid" width="1600" height="900">
+  </div>
+</header>
+<main id="main" class="wrap">
+
+  <section id="devices" aria-labelledby="devicesH">
+    <h2 id="devicesH">Check what's already on your devices</h2>
+    <p class="sub">Pick the devices your child uses and try each tool together. Check off the ones you've tried. Your checks stay on this device only.</p>
+    <p class="progress" id="progress" aria-live="polite"></p>
+    <div class="devices" id="deviceList"></div>
+    <p class="note">Menu names change a little with each update. If you can't find a setting, open the device's Settings app and search for the tool's name.</p>
+  </section>
+
+  <section id="school" aria-labelledby="schoolH">
+    <h2 id="schoolH">Ask the school for assistive technology</h2>
+    <p class="sub">If your child has an IEP, the team must consider whether your child needs assistive technology every time the IEP is written or reviewed. If the team decides your child needs a tool, the school provides it at no cost to you. If your child needs it for homework, the team can let the device go home too. Students with a 504 plan can also have assistive technology written into their plan.</p>
+    <ol class="steps">
+      <li><div><h3>Write down what's hard</h3><p>Note a few specific examples, like "reading a chapter takes 2 hours" or "can explain answers out loud but not in writing." Add any tools from this page that already help.</p></div></li>
+      <li><div><h3>Ask in writing</h3><p>Email your child's case manager, counselor, or 504 coordinator. Ask the team to consider assistive technology, or to do an assistive technology evaluation. A written request creates a record and a date. Use the letter below as a starting point.</p></div></li>
+      <li><div><h3>Bring your notes to the meeting</h3><p>Share your examples and ask the questions in the next section. You know your child best, and you're an equal member of the team.</p></div></li>
+      <li><div><h3>Get it in the plan</h3><p>Make sure any tool the team agrees on is written into the IEP or 504 plan, including whether it can be used at home and who will teach your child to use it.</p></div></li>
+      <li><div><h3>Check in after a few weeks</h3><p>Ask your child and the teacher how it's going. If a tool isn't helping, the team can try something else.</p></div></li>
+    </ol>
+    <h3 style="margin-top:1.4rem">A letter you can copy</h3>
+    <p class="letter" id="letter">Dear [name],
+
+I'm writing about my child, [child's name], in [grade] at [school].
+
+[Child's name] has a hard time with [reading / writing / math / organization / focus]. For example, [one or two specific examples].
+
+I'm asking the [IEP / 504] team to consider whether [child's name] needs assistive technology, and to complete an assistive technology evaluation if needed. I'd also like to discuss whether any tools should be available for homework.
+
+Please let me know the next steps and when we can meet. Thank you for your help.
+
+[Your name]
+[Phone or email]</p>
+    <button class="btn" data-copy="letter">Copy the letter</button>
+    <p class="note">This page is general information, not legal advice. Rules and timelines vary by state. Your state's Parent Center (listed below) gives free one-on-one help with IEPs and 504 plans.</p>
+  </section>
+
+  <section id="questions" aria-labelledby="questionsH">
+    <h2 id="questionsH">Questions to ask at the meeting</h2>
+    <ul class="qs">
+      <li>What tools does the school already have licenses for, like Read&amp;Write, Bookshare, or Learning Ally?</li>
+      <li>Has my child tried any assistive technology at school? What helped, and what didn't?</li>
+      <li>Who will teach my child to use the tool, and who can I ask when it isn't working?</li>
+      <li>Can my child use the tool at home for homework? On which device?</li>
+      <li>How will we know if the tool is helping? When will we check in?</li>
+      <li>Will the tool be allowed on classroom tests and state tests?</li>
+      <li>Is my child eligible for free accessible books through Bookshare?</li>
+    </ul>
+  </section>
+
+  <section id="ai" aria-labelledby="aiH">
+    <h2 id="aiH">Use AI at home, safely</h2>
+    <p class="sub">AI can explain things in a new way and break big tasks into small steps. The goal is coaching, not doing the work. Most AI chatbots are for ages 13 and up, so younger children should use AI with you, or use the tool their school approves.</p>
+    <div class="grid" id="fPrompts"></div>
+    <p class="note"><b>Protect your child's privacy.</b> Don't paste your child's full name, school, IEP, test scores, or medical details into an AI tool. Describe the situation in general terms instead.</p>
+  </section>
+
+  <section id="help" aria-labelledby="helpH">
+    <h2 id="helpH">Free help near you</h2>
+    <ul class="res">
+      <li><b><a href="https://www.parentcenterhub.org/find-your-center/">Parent Centers</a></b>: every state has at least one. They give families free help understanding IEPs, 504 plans, and their rights.</li>
+      <li><b><a href="https://www.at3center.net">State assistive technology programs</a></b>: many lend devices for free so you can try them before anyone buys.</li>
+      <li><b><a href="https://www.bookshare.org">Bookshare</a></b>: free accessible ebooks and audiobooks for U.S. students with qualifying print disabilities, including dyslexia.</li>
+      <li><b><a href="./">AT Tool Finder</a></b>: answer four quick questions with your child to get a list of free tools for reading, writing, math, and focus.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Created by Dr. Sherida Habersham &middot; <a href="https://theatclassroom.com">theatclassroom.com</a> &middot; <a href="./">AT Tool Finder</a> &middot; <a href="teachers.html">Teacher guide</a> &middot; <a href="presentations/">Presentations</a></p>
+    <p id="copyLive" class="sr" aria-live="polite"></p>
+  </div>
+</footer>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DEVICES = [
+    ["iPad and iPhone", [
+      ["Speak Screen", "Reads the whole screen aloud. Settings > Accessibility > Spoken Content. Then swipe down from the top with two fingers."],
+      ["Dictation", "Tap the microphone on the keyboard and talk instead of typing."],
+      ["Magnifier", "Turns the camera into a magnifying glass for small print."],
+      ["Live Captions", "Adds captions to videos and calls. Settings > Accessibility > Live Captions."],
+      ["Guided Access", "Locks the iPad to one app to reduce distractions. Settings > Accessibility > Guided Access."],
+      ["Background Sounds", "Calm sounds that help with focus. Settings > Accessibility > Audio & Visual."]
+    ]],
+    ["Chromebook", [
+      ["Select-to-speak", "Reads highlighted text aloud. Turn it on in Settings > Accessibility, then press Search + S."],
+      ["Dictation", "Type with your voice. Settings > Accessibility > Keyboard and text input."],
+      ["Live Caption", "Captions any video or audio. Settings > Accessibility > Captions."],
+      ["Screen magnifier", "Zooms in on the screen. Settings > Accessibility > Display and magnification."],
+      ["Voice typing in Google Docs", "In a doc, open Tools > Voice typing."]
+    ]],
+    ["Windows laptop", [
+      ["Voice typing", "Press Windows key + H in any text box and start talking."],
+      ["Immersive Reader", "Reads text aloud with highlighting in Microsoft Edge and Word. Look for the book icon or the View menu."],
+      ["Live captions", "Captions any audio on the computer. Settings > Accessibility > Captions."],
+      ["Magnifier", "Press Windows key + Plus to zoom in."],
+      ["Focus sessions", "A built-in timer that turns off notifications. Open the Clock app."]
+    ]],
+    ["Mac", [
+      ["Speak selection", "Reads highlighted text aloud. Turn it on in System Settings > Accessibility > Spoken Content, then press Option + Esc."],
+      ["Dictation", "Type with your voice. System Settings > Keyboard > Dictation."],
+      ["Zoom", "Makes anything on screen bigger. System Settings > Accessibility > Zoom."],
+      ["Live Captions", "Captions any audio. System Settings > Accessibility > Live Captions."]
+    ]],
+    ["Android phone or tablet", [
+      ["Select to Speak", "Tap text to hear it read aloud. Settings > Accessibility."],
+      ["Live Caption", "Captions videos and calls. Press a volume button, then tap the caption icon."],
+      ["Live Transcribe", "Turns speech in the room into text on screen. A free app from Google."],
+      ["Magnification", "Zooms in on anything on screen. Settings > Accessibility."]
+    ]]
+  ];
+  const getP = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const setP = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let done = {};
+  try { done = JSON.parse(getP("atf_family_checks") || "{}") || {}; } catch (e) { done = {}; }
+  let total = 0;
+  $("deviceList").innerHTML = DEVICES.map((d, di) =>
+    `<div class="device"><h3>${esc(d[0])}</h3><ul class="checks">` +
+    d[1].map((t, ti) => { total++; const id = `c${di}_${ti}`;
+      return `<li><label for="${id}"><input type="checkbox" id="${id}" ${done[id] ? "checked" : ""}><span><b>${esc(t[0])}</b><span class="how">${esc(t[1])}</span></span></label></li>`; }).join("") +
+    `</ul></div>`).join("");
+  const count = () => { const n = Object.values(done).filter(Boolean).length; $("progress").textContent = n ? `You've tried ${n} of ${total} tools.` : ""; };
+  count();
+  $("deviceList").addEventListener("change", (e) => { if (e.target.type === "checkbox") { done[e.target.id] = e.target.checked; setP("atf_family_checks", JSON.stringify(done)); count(); } });
+
+  const FP = [
+    ["Homework", "Explain the assignment to me", "I'm a parent helping my [grade] child with homework. Explain what this assignment is asking in plain language, and give me 3 questions I can ask my child to get them started. Don't give the answers.\n\n[paste the directions]"],
+    ["Math", "Coach, don't solve", "Tutor my child on this math problem, but don't solve it. Go one step at a time, ask a question at each step, and wait for an answer before moving on.\n\n[paste the problem]"],
+    ["Planning", "Break a big project into steps", "Break this school project into small steps my child can do in 15 to 20 minutes each, with a suggested day for each step before the due date of [date].\n\n[paste the project description]"],
+    ["School words", "Translate school terms", "Explain these school terms in plain language for a parent: [for example, IEP, 504 plan, accommodations, assistive technology evaluation]. Keep each explanation to two sentences."]
+  ];
+  $("fPrompts").innerHTML = FP.map((p, i) =>
+    `<div class="card"><span class="tag">${esc(p[0])}</span><h3>${esc(p[1])}</h3><blockquote id="fp${i}">${esc(p[2])}</blockquote><div class="row"><button class="btn" data-copy="fp${i}">Copy prompt<span class="sr">: ${esc(p[1])}</span></button></div></div>`).join("");
+  function copyText(text, btn) {
+    const done = (ok) => {
+      const label = btn.firstChild.nodeValue;
+      btn.firstChild.nodeValue = ok ? "Copied!" : "Select and copy";
+      $("copyLive").textContent = ok ? "Copied." : "Copy didn't work. Select the text and copy it.";
+      setTimeout(() => { btn.firstChild.nodeValue = label; }, 2000);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch (e) { return false; }
+    };
+    try { navigator.clipboard.writeText(text).then(() => done(true), () => done(fallback())); }
+    catch (e) { done(fallback()); }
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-copy]");
+    if (a) copyText($(a.dataset.copy).textContent, a);
+    const b = e.target.closest("[data-copytext]");
+    if (b) copyText(b.dataset.copytext, b);
+  });
+
+  const pref = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const setPref = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const toggle = (btn, cls, key) => {
+    let on = pref(key) === "1";
+    document.body.classList.toggle(cls, on); btn.setAttribute("aria-pressed", on);
+    btn.addEventListener("click", () => { on = !on; document.body.classList.toggle(cls, on); btn.setAttribute("aria-pressed", on); setPref(key, on ? "1" : "0"); });
+  };
+  toggle($("hcBtn"), "hc", "atf_hc");
+  toggle($("sizeBtn"), "size1", "atf_tsize");
+  $("printBtn").addEventListener("click", () => window.print());
+}
+</script>
+</body>
+</html>
